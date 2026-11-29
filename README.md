@@ -102,7 +102,7 @@ graph TD
 ### 🧠 Dual AI Brain
 - **TFLite Local** — `model_unquant.tflite` chạy trên GPU Delegate, 224×224px, 10 lớp, **&lt;15ms** hoàn toàn offline
 - **Gemini 4 Hydrogen (REST API v1beta)** — auto kích hoạt khi confidence &lt;75%, gọi trực tiếp qua `http` với `thinkingConfig: LOW` và trả JSON cấu trúc kèm hướng dẫn xử lý chi tiết
-- **Dynamic Model Sync & Anti-503 Fallback** — đọc cấu hình model động từ bảng `system_settings` trên Supabase (kèm bộ lọc làm sạch ký tự/ngoặc thừa), tự động chuyển qua chuỗi dự phòng `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-2.5-flash-lite` khi gặp lỗi quá tải `503`
+- **Dynamic Model Sync & Anti-503 Fallback** — đọc cấu hình model động từ bảng `system_settings` trên Supabase (kèm bộ lọc làm sạch ký tự/ngoặc thừa), tự động chuyển qua chuỗi dự phòng `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite` khi gặp lỗi quá tải `503`
 - **DB Label Sync** — Gemini hiệu chỉnh nhãn → tự đồng bộ ngược Supabase, cập nhật CO₂ + XP tương ứng
 
 ### 🎮 Eco Game Quiz (1-Chạm & Non-Blocking Flow)

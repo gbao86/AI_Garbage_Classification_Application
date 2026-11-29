@@ -12,7 +12,7 @@ class GeminiService {
   static const List<String> _defaultFallbackModels = [
     'gemini-4-hydrogen',
     'gemini-3.8-flash',
-    'gemini-2.5-flash-lite',
+    'gemini-3.5-flash-lite',
   ];
 
   static String? _cachedRemoteModel;
