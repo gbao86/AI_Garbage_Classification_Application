@@ -119,12 +119,48 @@ jobs:
           name: EcoSort-Android-${{ steps.meta.outputs.tag }}
           path: release_apks/*.apk
 
+      - name: 📝 Extract Release Notes from CHANGELOG.md
+        shell: bash
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import os, re
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          repo = os.environ["REPO"]
+          ver = tag.lstrip("v")
+          changelog_path = Path("CHANGELOG.md")
+          section = ""
+
+          if changelog_path.exists():
+              text = changelog_path.read_text(encoding="utf-8")
+              pattern = rf"(?ms)^## \[{re.escape(ver)}\][^\n]*\n(.*?)(?=^## \[|\Z)"
+              m = re.search(pattern, text)
+              if not m:
+                  # Fallback: lấy mục phiên bản mới nhất trên cùng trong CHANGELOG.md
+                  m = re.search(r"(?ms)^## \[[^\]]+\][^\n]*\n(.*?)(?=^## \[|\Z)", text)
+              if m:
+                  section = m.group(0).strip()
+                  section = re.sub(r"\n+---\s*$", "", section).strip()
+
+          if not section:
+              section = f"## [{ver}]\nXem chi tiết thay đổi trong `CHANGELOG.md`."
+
+          footer = f"\n\n---\n📖 **Full Changelog:** [CHANGELOG.md](https://github.com/{repo}/blob/main/CHANGELOG.md)\n"
+          Path("release_notes.md").write_text(section + footer, encoding="utf-8")
+          EOF
+          cat release_notes.md
+
       - name: 🚀 Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: EcoSort by Bao ${{ steps.meta.outputs.tag }}
-          generate_release_notes: true
+          body_path: release_notes.md
+          generate_release_notes: false
           files: |
             release_apks/EcoSort_${{ steps.meta.outputs.tag }}_universal.apk
             release_apks/EcoSort_${{ steps.meta.outputs.tag }}_arm64-v8a.apk
