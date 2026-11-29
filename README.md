@@ -187,56 +187,6 @@ graph TD
 
 ---
 
-## 🏗️ Cài đặt & Chạy dự án
-
-<details>
-<summary><b>🛠️ Xem chi tiết quy trình thiết lập</b></summary>
-
-### Yêu cầu
-- Flutter SDK `v3.x.x`
-- JDK `17+` · Gradle latest
-- Tài khoản Supabase đã migrate tables
-- Gemini API Key đã kích hoạt
-
-### Các bước
-
-```bash
-# 1. Clone dự án
-git clone https://github.com/gbao86/AI_Garbage_Classification_Application.git
-cd AI_Garbage_Classification_Application
-
-# 2. Cài dependencies
-flutter pub get
-
-# 3. Config biến môi trường
-cp .env.example .env
-# → Điền Gemini API Key + Supabase URL/Key vào .env
-
-# 4. Build runner (sinh env.g.dart)
-dart run build_runner build --delete-conflicting-outputs
-
-# 5. Chạy!
-flutter run
-```
-
-### Cấu trúc thư mục
-
-```
-phan_loai_rac_qua_hinh_anh/
-├── lib/
-│   ├── features/     # Game, Quiz, Outbox
-│   ├── screens/      # Home, Scanning, Map, Result
-│   ├── services/     # AI Gemini, TFLite, Supabase
-│   ├── theme/        # Dark/Light Mode config
-│   └── widgets/      # Camera, Dialog components
-├── web_admin/        # HTML/JS/Vite Admin Panel
-├── supabase/         # Migrations, RPC functions
-└── assets/models/    # model_unquant.tflite
-```
-
-</details>
-
-
 ## 📥 Tải xuống
 
 <div align="center">
