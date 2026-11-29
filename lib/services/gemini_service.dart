@@ -163,7 +163,7 @@ class GeminiService {
     required String mimeType,
   }) async {
     final url = Uri.parse(
-      'https://generativelanguage.googleapis.com/v1beta/models/$modelName:generateContent?key=${Env.geminiApiKey}',
+      'https://generativelanguage.googleapis.com/v1beta/models/$modelName:generateContent',
     );
 
     final body = {
@@ -190,7 +190,10 @@ class GeminiService {
     final response = await http
         .post(
           url,
-          headers: {'Content-Type': 'application/json'},
+          headers: {
+            'Content-Type': 'application/json',
+            'X-goog-api-key': Env.geminiApiKey,
+          },
           body: jsonEncode(body),
         )
         .timeout(const Duration(seconds: 15));
