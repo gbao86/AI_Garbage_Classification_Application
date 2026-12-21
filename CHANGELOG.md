@@ -178,7 +178,7 @@ Lịch sử cập nhật các phiên bản của **EcoSort by Bao**
 
 ---
 
-## [0.5.2] - 2026-03-25
+## [0.5.2] - 2026-05-24
 
 ### 🧭 Tối ưu hóa Cấu trúc Điều hướng (Tab Navigation Optimization)
 - 📌 **Chuyển đổi Tab bằng `IndexedStack`**: Thay đổi cơ chế chuyển đổi màn hình chính từ đẩy trang mới (`Navigator.push`) sang `IndexedStack`. Việc này giúp giữ thanh Bottom Navigation Bar luôn cố định ở chân màn hình, chuyển tab mượt mà và bảo toàn trạng thái của từng tab (như GPS, bản đồ, trang chủ).
