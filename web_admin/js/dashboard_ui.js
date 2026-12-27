@@ -38,27 +38,27 @@ function updateThemeToggleUI() {
     const btn = document.getElementById('theme-toggle-btn');
     if (btn) {
         btn.innerHTML = isDark ? `
-            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
             </svg>
-            <span>Chế độ Sáng</span>
+            <span>Giao diện sáng</span>
         ` : `
-            <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
             </svg>
-            <span>Chế độ Tối</span>
+            <span>Giao diện tối</span>
         `;
     }
 
     const mobileBtns = document.querySelectorAll('.mobile-theme-btn');
     mobileBtns.forEach(mBtn => {
         mBtn.innerHTML = isDark ? `
-            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
             </svg>
         ` : `
-            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
             </svg>
         `;
     });
@@ -87,12 +87,12 @@ const ACTION_TYPE_MAP = {
 };
 
 const STATE_BADGE_MAP = {
-    'draft': '<span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700">Bản thảo</span>',
-    'awaiting_second_approval': '<span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30">Chờ duyệt lần 2</span>',
-    'approved': '<span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30">Đã duyệt (Chờ thực thi)</span>',
-    'rejected': '<span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/30">Đã từ chối</span>',
-    'executed': '<span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg bg-teal-50 text-teal-700 border border-teal-200 dark:bg-teal-500/10 dark:text-teal-400 dark:border-teal-500/30">Đã thực thi</span>',
-    'expired': '<span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg bg-slate-100 text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700">Đã hết hạn</span>'
+    'draft': '<span class="status-dot status-dot-neutral">Bản thảo</span>',
+    'awaiting_second_approval': '<span class="status-dot status-dot-warning">Chờ duyệt lần 2</span>',
+    'approved': '<span class="status-dot status-dot-success">Đã duyệt (chờ thực thi)</span>',
+    'rejected': '<span class="status-dot status-dot-danger">Đã từ chối</span>',
+    'executed': '<span class="status-dot status-dot-success">Đã thực thi</span>',
+    'expired': '<span class="status-dot status-dot-neutral">Đã hết hạn</span>'
 };
 
 // UI Helper functions
@@ -144,27 +144,27 @@ window.fetchSubmissions = async () => {
         loader.classList.add('hidden');
 
         if (allSubmissions.length === 0) {
-            grid.innerHTML = `<div class="col-span-full py-16 text-center text-slate-500 dark:text-slate-400 font-semibold text-sm">Không có báo cáo nào ở trạng thái ${escapeHTML(status)}</div>`;
+            grid.innerHTML = `<div class="col-span-full py-16 text-center text-sm" style="color: var(--text-muted);">Không có báo cáo nào ở trạng thái này.</div>`;
             return;
         }
 
         allSubmissions.forEach(item => {
             const card = document.createElement('div');
-            card.className = 'glass-panel glass-panel-hover rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between shadow-sm';
+            card.className = 'surface-card-interactive rounded-xl overflow-hidden flex flex-col justify-between';
             card.innerHTML = `
-                <div class="h-44 bg-slate-100 dark:bg-slate-950 relative group border-b border-slate-200 dark:border-slate-800">
-                    ${item.scan_image_path ? `<img src="${escapeHTML(item.scan_image_path)}" class="w-full h-full object-cover">` : '<div class="w-full h-full flex items-center justify-center text-slate-400 dark:text-slate-600 text-xs font-semibold uppercase tracking-wider">Không có ảnh</div>'}
+                <div class="aspect-[16/10] relative overflow-hidden" style="background-color: var(--bg-subtle); border-bottom: 1px solid var(--border);">
+                    ${item.scan_image_path ? `<img src="${escapeHTML(item.scan_image_path)}" class="w-full h-full object-cover" alt="${escapeHTML(item.suggested_name_vi || 'Ảnh rác thải')}">` : '<div class="w-full h-full flex items-center justify-center text-[13px]" style="color: var(--text-muted);">Không có ảnh</div>'}
                 </div>
-                <div class="p-5 flex-1 flex flex-col justify-between">
+                <div class="p-4 flex-1 flex flex-col justify-between gap-4">
                     <div>
-                        <h3 class="font-bold text-slate-900 dark:text-white text-base truncate font-heading">${escapeHTML(item.suggested_name_vi || 'Yêu cầu mới')}</h3>
-                        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider mt-1 mb-5">${escapeHTML(item.tflite_top_label || 'AI chưa phân loại')}</p>
+                        <h3 class="font-semibold text-[15px] truncate" style="color: var(--text-primary);">${escapeHTML(item.suggested_name_vi || 'Yêu cầu mới')}</h3>
+                        <p class="text-[13px] mt-1 truncate" style="color: var(--text-secondary);">AI đề xuất: <span style="color: var(--accent-text); font-weight: 500;">${escapeHTML(item.tflite_top_label || 'Chưa phân loại')}</span></p>
                     </div>
 
-                    <div class="flex gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/60">
-                        <button onclick="showDetail('${escapeHTML(item.id)}')" class="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 py-2.5 rounded-xl text-xs font-bold transition">CHI TIẾT</button>
+                    <div class="flex gap-2 pt-3" style="border-top: 1px solid var(--border);">
+                        <button onclick="showDetail('${escapeHTML(item.id)}')" class="btn-secondary flex-1 h-8 text-[13px]">Chi tiết</button>
                         ${status === 'pending_review' ? `
-                            <button onclick="updateStatus('${escapeHTML(item.id)}', 'rejected')" class="bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 px-3.5 rounded-xl font-bold text-xs transition">HỦY</button>
+                            <button onclick="updateStatus('${escapeHTML(item.id)}', 'rejected')" class="btn-danger-soft h-8 px-3 text-[13px]">Từ chối</button>
                         ` : ''}
                     </div>
                 </div>
@@ -175,7 +175,8 @@ window.fetchSubmissions = async () => {
         loader.classList.add('hidden');
         grid.innerHTML = '';
         const errorDiv = document.createElement('div');
-        errorDiv.className = 'col-span-full p-6 bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400 rounded-xl text-sm font-semibold';
+        errorDiv.className = 'col-span-full p-4 rounded-xl text-sm font-medium';
+        errorDiv.style.cssText = 'background-color: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger);';
         errorDiv.textContent = `Lỗi: ${e && e.message ? e.message : 'Không xác định'}`;
         grid.appendChild(errorDiv);
     }
@@ -186,38 +187,39 @@ window.showDetail = (id) => {
     if (!item) return;
 
     const content = document.getElementById('detail-content');
+    const confidence = typeof item.tflite_confidence === 'number' ? `${(item.tflite_confidence * 100).toFixed(1)}%` : 'N/A';
     content.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="bg-slate-100 dark:bg-slate-950 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 flex items-center justify-center min-h-[180px]">
-                ${item.scan_image_path ? `<img src="${escapeHTML(item.scan_image_path)}" class="w-full h-full object-contain">` : '<p class="p-10 text-center text-slate-400 dark:text-slate-600 font-semibold text-xs uppercase tracking-wider">KHÔNG CÓ ẢNH</p>'}
+            <div class="rounded-lg overflow-hidden flex items-center justify-center min-h-[190px]" style="background-color: var(--bg-subtle); border: 1px solid var(--border);">
+                ${item.scan_image_path ? `<img src="${escapeHTML(item.scan_image_path)}" class="w-full h-full object-contain" alt="${escapeHTML(item.suggested_name_vi || 'Ảnh báo cáo')}">` : '<p class="p-8 text-center text-[13px]" style="color: var(--text-muted);">Không có ảnh</p>'}
             </div>
-            <div class="space-y-3">
-                <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tên đề xuất</span>
-                    <p class="text-lg font-bold text-slate-900 dark:text-white mt-1 font-heading">${escapeHTML(item.suggested_name_vi || 'N/A')}</p>
+            <dl class="divide-y" style="border-color: var(--border);">
+                <div class="pb-3">
+                    <dt class="text-[13px]" style="color: var(--text-muted);">Tên đề xuất</dt>
+                    <dd class="text-[15px] font-semibold mt-0.5" style="color: var(--text-primary);">${escapeHTML(item.suggested_name_vi || 'N/A')}</dd>
                 </div>
-                <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nhãn AI (TFLite)</span>
-                    <p class="font-bold text-emerald-600 dark:text-emerald-400 mt-1">${escapeHTML(item.tflite_top_label || 'N/A')} (${(item.tflite_confidence * 100).toFixed(1)}%)</p>
+                <div class="py-3" style="border-color: var(--border);">
+                    <dt class="text-[13px]" style="color: var(--text-muted);">Nhãn AI (TFLite)</dt>
+                    <dd class="text-sm font-medium mt-0.5 tabular-nums" style="color: var(--accent-text);">${escapeHTML(item.tflite_top_label || 'N/A')} (${confidence})</dd>
                 </div>
-                <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Trạng thái</span>
-                    <p class="font-bold text-emerald-600 dark:text-emerald-400 uppercase mt-1 text-sm">${escapeHTML(item.status)}</p>
+                <div class="pt-3" style="border-color: var(--border);">
+                    <dt class="text-[13px]" style="color: var(--text-muted);">Trạng thái</dt>
+                    <dd class="text-sm font-medium mt-0.5" style="color: var(--text-primary);">${escapeHTML(item.status)}</dd>
                 </div>
-            </div>
+            </dl>
         </div>
-        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Phân tích Gemini</span>
-            <p class="text-slate-700 dark:text-slate-300 text-sm mt-1.5 leading-relaxed">${escapeHTML(item.gemini_payload?.result_text || 'Chưa có phân tích')}</p>
+        <div class="pt-4" style="border-top: 1px solid var(--border);">
+            <p class="text-[13px] font-medium" style="color: var(--text-muted);">Phân tích Gemini</p>
+            <p class="text-sm mt-1 leading-relaxed" style="color: var(--text-primary);">${escapeHTML(item.gemini_payload?.result_text || 'Chưa có phân tích')}</p>
         </div>
-        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Kiến thức bổ sung (Fun Fact)</span>
-            <p class="text-slate-700 dark:text-slate-300 text-sm mt-1.5">${escapeHTML(item.suggested_fun_fact || 'N/A')}</p>
+        <div class="pt-4" style="border-top: 1px solid var(--border);">
+            <p class="text-[13px] font-medium" style="color: var(--text-muted);">Kiến thức bổ sung (Fun fact)</p>
+            <p class="text-sm mt-1 leading-relaxed" style="color: var(--text-secondary);">${escapeHTML(item.suggested_fun_fact || 'Chưa có')}</p>
         </div>
         ${item.status === 'pending_review' ? `
-            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex gap-3">
-                <button onclick="approveWithData('${escapeHTML(item.id)}')" class="flex-[2] bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm transition shadow-sm">DUYỆT VÀO HỆ THỐNG</button>
-                <button onclick="updateStatus('${escapeHTML(item.id)}', 'rejected')" class="flex-1 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 py-3 rounded-xl font-bold text-sm transition">TỪ CHỐI</button>
+            <div class="pt-4 flex justify-end gap-2.5" style="border-top: 1px solid var(--border);">
+                <button onclick="updateStatus('${escapeHTML(item.id)}', 'rejected')" class="btn-danger-soft h-9 px-4 text-sm">Từ chối</button>
+                <button onclick="approveWithData('${escapeHTML(item.id)}')" class="btn-primary h-9 px-5 text-sm">Duyệt vào hệ thống</button>
             </div>
         ` : ''}
     `;
@@ -281,7 +283,7 @@ window.submitApproveData = async () => {
     slug += '-' + generateSecureRandomString(4);
 
     btn.disabled = true;
-    btn.innerText = 'ĐANG LƯU...';
+    btn.innerText = 'Đang lưu...';
 
     try {
         const { data: { session } } = await db.auth.getSession();
@@ -307,7 +309,7 @@ window.submitApproveData = async () => {
         alert(e.message);
     } finally {
         btn.disabled = false;
-        btn.innerText = 'XÁC NHẬN LƯU VÀO TỪ ĐIỂN';
+        btn.innerText = 'Lưu vào từ điển';
     }
 };
 
@@ -323,19 +325,12 @@ window.updateStatus = async (id, newStatus) => {
 
 window.switchTab = (tab) => {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-    document.querySelectorAll('nav button').forEach(el => el.classList.remove('sidebar-active', 'hover:bg-slate-100', 'dark:hover:bg-slate-800'));
-    
+    document.querySelectorAll('nav button').forEach(el => el.classList.remove('sidebar-active'));
+
     const targetTab = document.getElementById('tab-' + tab);
     const targetBtn = document.getElementById('btn-' + tab);
     if (targetTab) targetTab.classList.remove('hidden');
     if (targetBtn) targetBtn.classList.add('sidebar-active');
-
-    // Add back hover class to inactive buttons
-    document.querySelectorAll('nav button').forEach(btn => {
-        if (!btn.classList.contains('sidebar-active')) {
-            btn.classList.add('hover:bg-slate-100', 'dark:hover:bg-slate-800');
-        }
-    });
 
     // Close mobile drawer when tab selected
     window.toggleMobileSidebar(false);
@@ -394,7 +389,7 @@ window.fetchUsers = async (page = 1) => {
         }
 
         if (filteredData.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-400 dark:text-slate-500 font-semibold text-sm">Không tìm thấy người dùng nào</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" class="py-10 px-4 text-center text-sm" style="color: var(--text-muted);">Không tìm thấy người dùng nào.</td></tr>`;
             updateUserPagination(0);
             return;
         }
@@ -403,39 +398,42 @@ window.fetchUsers = async (page = 1) => {
 
         filteredData.forEach(u => {
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition border-b border-slate-200 dark:border-slate-800/60 last:border-none';
+            tr.className = 'transition-colors duration-150';
+            tr.style.borderBottom = '1px solid var(--border)';
 
-            const roleColor = u.role === 'super_admin' ? 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-500/10 dark:border-purple-500/30 dark:text-purple-400' :
-                u.role === 'admin' ? 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-cyan-500/10 dark:border-cyan-500/30 dark:text-cyan-400' : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400';
+            const roleLabel = u.role === 'super_admin' ? 'Super Admin' : u.role === 'admin' ? 'Admin' : 'User';
+            const roleStyle = u.role === 'super_admin'
+                ? 'color: var(--accent-text); font-weight: 600;'
+                : u.role === 'admin'
+                    ? 'color: var(--text-primary); font-weight: 500;'
+                    : 'color: var(--text-secondary);';
 
             const statusHtml = u.is_locked
-                ? '<span class="px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-400 font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 w-max mx-auto"><div class="w-1.5 h-1.5 rounded-full bg-rose-500"></div> Bị khóa</span>'
-                : '<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 w-max mx-auto"><div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div> Hoạt động</span>';
+                ? '<span class="status-dot status-dot-danger">Bị khóa</span>'
+                : '<span class="status-dot status-dot-success">Hoạt động</span>';
 
             const isProtected = u.role === 'super_admin' && currentUserRole !== 'super_admin';
 
             tr.innerHTML = `
-                <td class="p-3.5 sm:p-4">
+                <td class="py-3.5 px-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-center font-bold text-emerald-600 dark:text-emerald-400 font-heading text-xs shrink-0">
-                            ${(u.display_name || u.email || '?').charAt(0).toUpperCase()}
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center font-medium text-[13px] shrink-0" style="background-color: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border);">
+                            ${escapeHTML((u.display_name || u.email || '?').charAt(0).toUpperCase())}
                         </div>
                         <div class="min-w-0">
-                            <p class="font-semibold text-slate-900 dark:text-white text-sm truncate font-heading">${escapeHTML(u.display_name || 'Chưa cập nhật')}</p>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-normal truncate">${escapeHTML(u.email || 'Ẩn email')}</p>
+                            <p class="font-medium text-sm truncate" style="color: var(--text-primary);">${escapeHTML(u.display_name || 'Chưa cập nhật')}</p>
+                            <p class="text-[13px] truncate" style="color: var(--text-muted);">${escapeHTML(u.email || 'Ẩn email')}</p>
                         </div>
                     </div>
                 </td>
-                <td class="p-3.5 sm:p-4 text-center">
-                    <span class="px-2.5 py-1 rounded-lg ${roleColor} border font-bold text-[11px] uppercase tracking-wider">${u.role}</span>
-                </td>
-                <td class="p-3.5 sm:p-4 text-center">${statusHtml}</td>
-                <td class="p-3.5 sm:p-4 text-xs text-slate-500 dark:text-slate-400 font-medium">${u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString() : 'Chưa có data'}</td>
-                <td class="p-3.5 sm:p-4 text-right">
-                    <button onclick="openUserActionModal('${u.id}', '${u.email}', '${u.role}', ${u.is_locked})" 
-                        class="px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold shadow-sm transition ${isProtected ? 'opacity-40 cursor-not-allowed' : ''}"
+                <td class="py-3.5 px-4 text-[13px]" style="${roleStyle}">${roleLabel}</td>
+                <td class="py-3.5 px-4">${statusHtml}</td>
+                <td class="py-3.5 px-4 text-[13px] tabular-nums" style="color: var(--text-secondary);">${u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString('vi-VN') : 'Chưa có dữ liệu'}</td>
+                <td class="py-3.5 px-4 text-right">
+                    <button onclick="openUserActionModal('${escapeHTML(u.id)}', '${escapeHTML(u.email)}', '${escapeHTML(u.role)}', ${u.is_locked})"
+                        class="btn-secondary h-8 px-3 text-[13px]"
                         ${isProtected ? 'disabled title="Không có quyền thao tác lên Super Admin"' : ''}>
-                        QUẢN LÝ
+                        Quản lý
                     </button>
                 </td>
             `;
@@ -445,7 +443,7 @@ window.fetchUsers = async (page = 1) => {
         updateUserPagination(totalCount);
     } catch (e) {
         loader.classList.add('hidden');
-        tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-rose-500 font-semibold text-sm">Lỗi: ${escapeHTML(e.message)}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 px-4 text-center text-sm font-medium" style="color: var(--danger);">Lỗi: ${escapeHTML(e.message)}</td></tr>`;
     }
 };
 
@@ -468,12 +466,12 @@ window.openUserActionModal = (id, email, role, isLocked) => {
     const inputReason = document.getElementById('ban-reason');
 
     if (isLocked) {
-        btnBan.innerText = 'MỞ KHÓA TÀI KHOẢN (UNBAN)';
-        btnBan.className = 'w-full bg-emerald-600 text-white py-2.5 rounded-lg font-bold text-xs shadow-sm hover:bg-emerald-500 transition';
+        btnBan.innerText = 'Mở khóa tài khoản';
+        btnBan.className = 'btn-primary w-full py-2 text-[13px]';
         inputReason.classList.add('hidden');
     } else {
-        btnBan.innerText = 'KHÓA TÀI KHOẢN (BAN)';
-        btnBan.className = 'w-full bg-rose-600 text-white py-2.5 rounded-lg font-bold text-xs shadow-sm hover:bg-rose-500 transition';
+        btnBan.innerText = 'Khóa tài khoản';
+        btnBan.className = 'btn-danger w-full py-2 text-[13px]';
         inputReason.classList.remove('hidden');
         inputReason.value = '';
     }
@@ -644,31 +642,31 @@ window.fetchPrivilegedActions = async (page = 1) => {
         privilegedActions = data || [];
 
         if (privilegedActions.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-slate-400 dark:text-slate-500 font-semibold text-sm">Không có yêu cầu đặc quyền nào</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="5" class="py-10 px-4 text-center text-sm" style="color: var(--text-muted);">Không có yêu cầu đặc quyền nào.</td></tr>';
             updatePAPagination(0);
             return;
         }
 
         privilegedActions.forEach(item => {
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition border-b border-slate-200 dark:border-slate-800/60 last:border-none';
+            tr.className = 'transition-colors duration-150';
+            tr.style.borderBottom = '1px solid var(--border)';
 
             const actionName = ACTION_TYPE_MAP[item.action_type] || item.action_type;
             const stateHtml = STATE_BADGE_MAP[item.state] || item.state;
             const requesterName = profilesMap[item.requester_id] || 'N/A';
 
             tr.innerHTML = `
-                <td class="p-3.5 sm:p-4">
-                    <p class="font-bold text-slate-900 dark:text-white text-sm font-heading">${actionName}</p>
-                    <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">ID: ${item.id}</p>
+                <td class="py-3.5 px-4">
+                    <p class="font-medium text-sm" style="color: var(--text-primary);">${escapeHTML(actionName)}</p>
+                    <p class="text-[13px] tabular-nums mt-0.5" style="color: var(--text-muted);">ID: ${escapeHTML(item.id)}</p>
                 </td>
-                <td class="p-3.5 sm:p-4 text-center text-sm font-medium text-slate-700 dark:text-slate-300">${requesterName}</td>
-                <td class="p-3.5 sm:p-4 text-center">${stateHtml}</td>
-                <td class="p-3.5 sm:p-4 text-xs text-slate-500 dark:text-slate-400 font-medium">${new Date(item.created_at).toLocaleString()}</td>
-                <td class="p-3.5 sm:p-4 text-right">
-                    <button onclick="showPADetail('${item.id}')"
-                        class="px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold shadow-sm transition">
-                        CHI TIẾT
+                <td class="py-3.5 px-4 text-sm" style="color: var(--text-primary);">${escapeHTML(requesterName)}</td>
+                <td class="py-3.5 px-4">${stateHtml}</td>
+                <td class="py-3.5 px-4 text-[13px] tabular-nums" style="color: var(--text-secondary);">${new Date(item.created_at).toLocaleString('vi-VN')}</td>
+                <td class="py-3.5 px-4 text-right">
+                    <button onclick="showPADetail('${escapeHTML(item.id)}')" class="btn-secondary h-8 px-3 text-[13px]">
+                        Chi tiết
                     </button>
                 </td>
             `;
@@ -678,7 +676,7 @@ window.fetchPrivilegedActions = async (page = 1) => {
         updatePAPagination(count || 0);
     } catch (e) {
         loader.classList.add('hidden');
-        tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-rose-500 font-semibold text-sm">Lỗi: ${escapeHTML(e.message)}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 px-4 text-center text-sm font-medium" style="color: var(--danger);">Lỗi: ${escapeHTML(e.message)}</td></tr>`;
     }
 };
 
@@ -714,87 +712,87 @@ window.showPADetail = async (id) => {
         let approvalsHtml = '';
         if (approvals && approvals.length > 0) {
             approvalsHtml = approvals.map(a => `
-                <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                <div class="flex justify-between items-start py-2.5" style="border-bottom: 1px solid var(--border);">
                     <div>
-                        <p class="font-bold text-slate-900 dark:text-white text-sm font-heading">${profilesMap[a.approver_id] || a.approver_id}</p>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${a.comment || 'Không có bình luận'}</p>
+                        <p class="font-medium text-sm" style="color: var(--text-primary);">${escapeHTML(profilesMap[a.approver_id] || a.approver_id)}</p>
+                        <p class="text-[13px] mt-0.5" style="color: var(--text-secondary);">${escapeHTML(a.comment || 'Không có bình luận')}</p>
                     </div>
-                    <span class="text-[10px] text-slate-400 font-semibold">${new Date(a.created_at).toLocaleString()}</span>
+                    <span class="text-[13px] tabular-nums shrink-0" style="color: var(--text-muted);">${new Date(a.created_at).toLocaleString('vi-VN')}</span>
                 </div>
             `).join('');
         } else {
-            approvalsHtml = '<p class="text-xs text-slate-400 italic">Chưa có lượt phê duyệt nào.</p>';
+            approvalsHtml = '<p class="text-[13px]" style="color: var(--text-muted);">Chưa có lượt phê duyệt nào.</p>';
         }
 
-        const payloadStr = JSON.stringify(item.payload, null, 2);
+        const payloadStr = escapeHTML(JSON.stringify(item.payload, null, 2));
 
         content.innerHTML = `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="space-y-3">
-                    <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Loại hành động</span>
-                        <p class="text-base font-bold text-slate-900 dark:text-white mt-1 font-heading">${actionName}</p>
+                <dl class="divide-y" style="border-color: var(--border);">
+                    <div class="pb-3">
+                        <dt class="text-[13px]" style="color: var(--text-muted);">Loại hành động</dt>
+                        <dd class="text-[15px] font-semibold mt-0.5" style="color: var(--text-primary);">${escapeHTML(actionName)}</dd>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Người yêu cầu</span>
-                        <p class="font-bold text-emerald-600 dark:text-emerald-400 mt-1">${requesterName}</p>
+                    <div class="py-3" style="border-color: var(--border);">
+                        <dt class="text-[13px]" style="color: var(--text-muted);">Người yêu cầu</dt>
+                        <dd class="text-sm font-medium mt-0.5" style="color: var(--text-primary);">${escapeHTML(requesterName)}</dd>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Trạng thái</span>
-                        <div class="mt-1.5">${stateHtml}</div>
+                    <div class="pt-3" style="border-color: var(--border);">
+                        <dt class="text-[13px]" style="color: var(--text-muted);">Trạng thái</dt>
+                        <dd class="mt-1">${stateHtml}</dd>
                     </div>
-                </div>
-                <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col">
-                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Dữ liệu Payload (JSON)</span>
-                    <pre class="bg-white dark:bg-slate-950 text-slate-800 dark:text-emerald-400 p-3 rounded-lg text-xs font-mono overflow-auto flex-1 max-h-[160px] border border-slate-200 dark:border-slate-800">${payloadStr}</pre>
+                </dl>
+                <div class="flex flex-col">
+                    <span class="text-[13px] font-medium mb-1.5" style="color: var(--text-muted);">Dữ liệu payload (JSON)</span>
+                    <pre class="p-3 rounded-lg text-[13px] overflow-auto flex-1 max-h-[160px] tabular-nums" style="background-color: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border);">${payloadStr}</pre>
                 </div>
             </div>
 
-            <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Lý do tạo yêu cầu</span>
-                <p class="text-slate-700 dark:text-slate-300 text-sm mt-1 leading-relaxed">${item.execution_note || 'N/A'}</p>
+            <div class="pt-4" style="border-top: 1px solid var(--border);">
+                <p class="text-[13px] font-medium" style="color: var(--text-muted);">Lý do tạo yêu cầu</p>
+                <p class="text-sm mt-1 leading-relaxed" style="color: var(--text-primary);">${escapeHTML(item.execution_note || 'N/A')}</p>
             </div>
 
-            <div class="space-y-2.5">
-                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Danh sách phê duyệt (${approvals ? approvals.length : 0}/2)</span>
-                <div class="space-y-2 max-h-[160px] overflow-y-auto">
+            <div class="pt-4" style="border-top: 1px solid var(--border);">
+                <p class="text-[13px] font-medium mb-2 tabular-nums" style="color: var(--text-muted);">Danh sách phê duyệt (${approvals ? approvals.length : 0}/2)</p>
+                <div class="max-h-[160px] overflow-y-auto">
                     ${approvalsHtml}
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3">
+            <div class="pt-4 flex flex-wrap justify-end gap-2.5" style="border-top: 1px solid var(--border);">
                 ${(item.state === 'draft' || item.state === 'awaiting_second_approval') ? `
                     ${isRequester ? `
-                        <div class="w-full p-3 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/20 rounded-xl text-xs font-semibold text-center">
-                            ⚠️ Bạn là người tạo yêu cầu này. Cần Admin khác phê duyệt để đảm bảo quy trình khách quan.
+                        <div class="w-full p-3 rounded-lg text-[13px]" style="background-color: var(--warning-soft); color: var(--warning-text); border: 1px solid var(--warning-border);">
+                            Bạn là người tạo yêu cầu này. Cần một quản trị viên khác phê duyệt để đảm bảo quy trình khách quan.
                         </div>
                     ` : `
                         ${hasApproved ? `
-                            <div class="w-full p-3 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/20 rounded-xl text-xs font-semibold text-center">
-                                ✓ Bạn đã phê duyệt yêu cầu này rồi.
+                            <div class="w-full p-3 rounded-lg text-[13px]" style="background-color: var(--accent-soft); color: var(--accent-text);">
+                                Bạn đã phê duyệt yêu cầu này.
                             </div>
                         ` : `
-                            <button onclick="approvePARequest('${item.id}')" class="flex-[2] bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm transition shadow-sm">PHÊ DUYỆT</button>
-                            <button onclick="rejectPARequest('${item.id}')" class="flex-1 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 py-3 rounded-xl font-bold text-sm transition">TỪ CHỐI</button>
+                            <button onclick="rejectPARequest('${escapeHTML(item.id)}')" class="btn-danger-soft h-9 px-4 text-sm">Từ chối</button>
+                            <button onclick="approvePARequest('${escapeHTML(item.id)}')" class="btn-primary h-9 px-5 text-sm">Phê duyệt</button>
                         `}
                     `}
                 ` : ''}
 
                 ${item.state === 'approved' ? `
-                    <button onclick="executePARequest('${item.id}')" class="w-full bg-sky-600 hover:bg-sky-500 text-white py-3 rounded-xl font-bold text-sm transition shadow-sm">THỰC THI HÀNH ĐỘNG</button>
+                    <button onclick="executePARequest('${escapeHTML(item.id)}')" class="btn-primary h-9 px-5 text-sm">Thực thi hành động</button>
                 ` : ''}
 
                 ${item.state === 'executed' ? `
-                    <div class="w-full p-3.5 bg-sky-50 dark:bg-sky-950/30 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800/40 rounded-xl text-xs">
-                        <p class="font-bold">✓ Đã thực thi thành công</p>
-                        <p class="mt-1 font-semibold text-sky-700 dark:text-sky-400">Ghi chú: ${item.execution_note || 'N/A'}</p>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Lúc: ${new Date(item.executed_at).toLocaleString()}</p>
+                    <div class="w-full p-3.5 rounded-lg text-[13px]" style="background-color: var(--accent-soft); color: var(--accent-text);">
+                        <p class="font-medium">Đã thực thi thành công</p>
+                        <p class="mt-0.5" style="color: var(--text-secondary);">Ghi chú: ${escapeHTML(item.execution_note || 'N/A')}</p>
+                        <p class="mt-0.5 tabular-nums" style="color: var(--text-muted);">Thời điểm: ${new Date(item.executed_at).toLocaleString('vi-VN')}</p>
                     </div>
                 ` : ''}
             </div>
         `;
     } catch (e) {
-        content.innerHTML = `<div class="p-8 text-rose-500 font-semibold text-sm text-center">Lỗi tải chi tiết: ${escapeHTML(e.message)}</div>`;
+        content.innerHTML = `<div class="p-6 text-sm font-medium text-center" style="color: var(--danger);">Lỗi tải chi tiết: ${escapeHTML(e.message)}</div>`;
     }
 };
 
@@ -884,11 +882,11 @@ window.handlePATypeChange = async () => {
                 return;
             }
 
-            let options = targets.map(u => `<option value="${u.id}">${u.display_name || u.email || u.id}</option>`).join('');
+            let options = targets.map(u => `<option value="${u.id}">${escapeHTML(u.display_name || u.email || u.id)}</option>`).join('');
             container.innerHTML = `
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Chọn Người dùng</label>
-                    <select id="pa-input-user" required class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-slate-100 text-sm">
+                    <label for="pa-input-user" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Chọn người dùng</label>
+                    <select id="pa-input-user" required class="field-input h-9 px-3">
                         ${options}
                     </select>
                 </div>
@@ -896,24 +894,24 @@ window.handlePATypeChange = async () => {
         } else if (type === 'toggle_kill_switch') {
             container.innerHTML = `
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Trạng thái Kill Switch (Ngắt khẩn cấp)</label>
-                    <select id="pa-input-killswitch" required class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-slate-100 text-sm">
-                        <option value="true">BẬT (Chặn hoàn toàn API ghi của Người dùng)</option>
-                        <option value="false">TẮT (Hoạt động bình thường)</option>
+                    <label for="pa-input-killswitch" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Trạng thái Kill Switch</label>
+                    <select id="pa-input-killswitch" required class="field-input h-9 px-3">
+                        <option value="true">Bật (chặn toàn bộ API ghi của người dùng)</option>
+                        <option value="false">Tắt (hoạt động bình thường)</option>
                     </select>
                 </div>
             `;
         } else if (type === 'delete_collection_point') {
             const { data: points } = await db.from('collection_points').select('id, name');
             if (!points || points.length === 0) {
-                container.innerHTML = '<p class="text-xs text-rose-500 font-medium">Không tìm thấy điểm bỏ rác nào.</p>';
+                container.innerHTML = '<p class="text-[13px]" style="color: var(--danger);">Không tìm thấy điểm thu gom nào.</p>';
                 return;
             }
-            let options = points.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            let options = points.map(p => `<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('');
             container.innerHTML = `
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Chọn Điểm bỏ rác muốn xóa</label>
-                    <select id="pa-input-point" required class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-slate-100 text-sm">
+                    <label for="pa-input-point" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Chọn điểm thu gom cần xóa</label>
+                    <select id="pa-input-point" required class="field-input h-9 px-3">
                         ${options}
                     </select>
                 </div>
@@ -948,7 +946,7 @@ window.submitCreatePARequest = async () => {
     }
 
     btn.disabled = true;
-    btn.innerText = 'ĐANG GỬI...';
+    btn.innerText = 'Đang gửi...';
 
     try {
         const { data: { session } } = await db.auth.getSession();
@@ -968,7 +966,7 @@ window.submitCreatePARequest = async () => {
         alert('Lỗi gửi yêu cầu: ' + e.message);
     } finally {
         btn.disabled = false;
-        btn.innerText = 'GỬI YÊU CẦU DUYỆT';
+        btn.innerText = 'Gửi yêu cầu duyệt';
     }
 };
 
@@ -1012,11 +1010,11 @@ window.fetchSystemSettings = async () => {
         if (currentUserRole !== 'super_admin') {
             inputs.forEach(id => document.getElementById(id).disabled = true);
             document.getElementById('settings-save-container').classList.add('hidden');
-            statusBadge.innerHTML = '<span class="px-3.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:border-amber-500/30 dark:text-amber-400 font-bold text-xs uppercase tracking-wider">Chế độ Chỉ Xem (Chỉ Super Admin được sửa)</span>';
+            statusBadge.innerHTML = '<span class="status-dot status-dot-warning">Chỉ xem (cần quyền Super Admin)</span>';
         } else {
             inputs.forEach(id => document.getElementById(id).disabled = false);
             document.getElementById('settings-save-container').classList.remove('hidden');
-            statusBadge.innerHTML = '<span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">Quyền chỉnh sửa Super Admin</span>';
+            statusBadge.innerHTML = '<span class="status-dot status-dot-success">Quyền chỉnh sửa Super Admin</span>';
         }
     } catch (e) {
         loader.classList.add('hidden');
@@ -1027,7 +1025,7 @@ window.fetchSystemSettings = async () => {
 window.saveSystemSettings = async () => {
     const btn = document.getElementById('btn-save-settings');
     btn.disabled = true;
-    btn.innerText = 'ĐANG LƯU...';
+    btn.innerText = 'Đang lưu...';
 
     try {
         const { data: { session } } = await db.auth.getSession();
@@ -1068,7 +1066,7 @@ window.saveSystemSettings = async () => {
         alert('Lỗi: ' + e.message);
     } finally {
         btn.disabled = false;
-        btn.innerText = 'LƯU CẤU HÌNH HỆ THỐNG';
+        btn.innerText = 'Lưu cấu hình';
     }
 };
 
@@ -1080,16 +1078,16 @@ const CP_LIMIT = 12;
 let allCollectionPoints = [];
 
 const POINT_TYPE_MAP = {
-    'recycle': { label: 'Tái chế', color: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30' },
-    'organic': { label: 'Hữu cơ', color: 'bg-lime-50 text-lime-700 border-lime-200 dark:bg-lime-500/10 dark:text-lime-400 dark:border-lime-500/30' },
-    'hazardous': { label: 'Nguy hại', color: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/30' },
-    'general': { label: 'Rác chung', color: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700' },
-    'ewaste': { label: 'Rác điện tử', color: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30' },
+    'recycle': { label: 'Tái chế', dotClass: 'status-dot-success' },
+    'organic': { label: 'Hữu cơ', dotClass: 'status-dot-success' },
+    'hazardous': { label: 'Nguy hại', dotClass: 'status-dot-danger' },
+    'general': { label: 'Rác chung', dotClass: 'status-dot-neutral' },
+    'ewaste': { label: 'Rác điện tử', dotClass: 'status-dot-warning' },
 };
 
 function getCPTypeBadge(type) {
     const info = POINT_TYPE_MAP[type] || POINT_TYPE_MAP['general'];
-    return `<span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md border ${info.color}">${info.label}</span>`;
+    return `<span class="status-dot ${info.dotClass}">${info.label}</span>`;
 }
 
 function updateCPPagination(total) {
@@ -1146,52 +1144,48 @@ window.fetchCollectionPoints = async (page = 1) => {
         }));
 
         if (allCollectionPoints.length === 0) {
-            grid.innerHTML = `<div class="col-span-full py-16 text-center text-slate-500 dark:text-slate-400 font-semibold text-sm">Không có điểm thu gom nào</div>`;
+            grid.innerHTML = `<div class="col-span-full py-16 text-center text-sm" style="color: var(--text-muted);">Không có điểm thu gom nào.</div>`;
             updateCPPagination(0);
             return;
         }
 
         allCollectionPoints.forEach(point => {
             const card = document.createElement('div');
-            card.className = 'glass-panel glass-panel-hover rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col shadow-sm';
+            card.className = 'surface-card-interactive rounded-xl overflow-hidden flex flex-col';
 
-            const verifiedBadge = point.is_verified
-                ? '<span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30">Đã duyệt</span>'
-                : '<span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30">Chờ duyệt</span>';
+            const verifiedStatus = point.is_verified
+                ? '<span class="status-dot status-dot-success">Đã duyệt</span>'
+                : '<span class="status-dot status-dot-warning">Chờ duyệt</span>';
 
             const contributorName = point.contributor_name;
             const createdDate = point.created_at ? new Date(point.created_at).toLocaleDateString('vi-VN') : 'N/A';
 
             card.innerHTML = `
-                <div class="h-44 bg-slate-100 dark:bg-slate-950 relative group border-b border-slate-200 dark:border-slate-800">
+                <div class="aspect-[16/10] relative overflow-hidden" style="background-color: var(--bg-subtle); border-bottom: 1px solid var(--border);">
                     ${point.image_url
-                        ? `<img src="${escapeHTML(point.image_url)}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-slate-400 dark:text-slate-600\\'><svg class=\\'w-10 h-10\\' fill=\\'none\\' stroke=\\'currentColor\\' viewBox=\\'0 0 24 24\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'1.5\\' d=\\'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z\\'></path><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'1.5\\' d=\\'M15 11a3 3 0 11-6 0 3 3 0 016 0z\\'></path></svg></div>'">`
-                        : '<div class="w-full h-full flex items-center justify-center text-slate-400 dark:text-slate-600"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>'
+                        ? `<img src="${escapeHTML(point.image_url)}" alt="${escapeHTML(point.name || 'Điểm thu gom')}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-[13px]\\' style=\\'color: var(--text-muted);\\'>Không có ảnh</div>'">`
+                        : '<div class="w-full h-full flex items-center justify-center text-[13px]" style="color: var(--text-muted);">Không có ảnh</div>'
                     }
-                    <div class="absolute top-3 right-3">${verifiedBadge}</div>
                 </div>
-                <div class="p-5 flex-1 flex flex-col justify-between">
+                <div class="p-4 flex-1 flex flex-col justify-between gap-4">
                     <div>
-                        <h3 class="font-bold text-slate-900 dark:text-white text-base truncate font-heading">${escapeHTML(point.name || 'Điểm chưa đặt tên')}</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${escapeHTML(point.address || 'Chưa có địa chỉ')}</p>
-                        <div class="mt-2.5">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
                             ${getCPTypeBadge(point.point_type)}
+                            ${verifiedStatus}
                         </div>
+                        <h3 class="font-semibold text-[15px] truncate" style="color: var(--text-primary);">${escapeHTML(point.name || 'Điểm chưa đặt tên')}</h3>
+                        <p class="text-[13px] mt-1 line-clamp-2" style="color: var(--text-secondary);">${escapeHTML(point.address || 'Chưa có địa chỉ')}</p>
                     </div>
-                    <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/60">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Đóng góp bởi</span>
-                            <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 truncate max-w-[130px]">${escapeHTML(contributorName)}</span>
-                        </div>
-                        <div class="flex items-center justify-between mb-3.5">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Ngày gửi</span>
-                            <span class="text-xs font-medium text-slate-600 dark:text-slate-300">${createdDate}</span>
+                    <div class="pt-3 space-y-3" style="border-top: 1px solid var(--border);">
+                        <div class="flex items-center justify-between text-[13px]" style="color: var(--text-muted);">
+                            <span class="truncate max-w-[160px]">${escapeHTML(contributorName)}</span>
+                            <span class="tabular-nums shrink-0">${createdDate}</span>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="showCPDetail('${escapeHTML(point.id)}')" class="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 py-2.5 rounded-xl text-xs font-bold transition">CHI TIẾT</button>
+                            <button onclick="showCPDetail('${escapeHTML(point.id)}')" class="btn-secondary flex-1 h-8 text-[13px]">Chi tiết</button>
                             ${!point.is_verified ? `
-                                <button onclick="approveCPDirect('${escapeHTML(point.id)}')" class="bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 px-3.5 rounded-xl font-bold text-xs transition" title="Duyệt nhanh">✓</button>
-                                <button onclick="rejectCPDirect('${escapeHTML(point.id)}')" class="bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 px-3.5 rounded-xl font-bold text-xs transition" title="Từ chối">✕</button>
+                                <button onclick="approveCPDirect('${escapeHTML(point.id)}')" class="btn-primary h-8 px-3 text-[13px]" title="Duyệt nhanh">Duyệt</button>
+                                <button onclick="rejectCPDirect('${escapeHTML(point.id)}')" class="btn-danger-soft h-8 px-2.5 text-[13px]" title="Từ chối">Xóa</button>
                             ` : ''}
                         </div>
                     </div>
@@ -1203,7 +1197,7 @@ window.fetchCollectionPoints = async (page = 1) => {
         updateCPPagination(count || allCollectionPoints.length);
     } catch (e) {
         loader.classList.add('hidden');
-        grid.innerHTML = `<div class="col-span-full p-6 bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400 rounded-xl text-sm font-semibold">Lỗi: ${escapeHTML(e.message || 'Không xác định')}</div>`;
+        grid.innerHTML = `<div class="col-span-full p-4 rounded-xl text-sm font-medium" style="background-color: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger);">Lỗi: ${escapeHTML(e.message || 'Không xác định')}</div>`;
     }
 };
 
@@ -1221,56 +1215,56 @@ window.showCPDetail = (id) => {
 
     content.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="bg-slate-100 dark:bg-slate-950 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 flex items-center justify-center min-h-[180px]">
+            <div class="rounded-lg overflow-hidden flex items-center justify-center min-h-[190px]" style="background-color: var(--bg-subtle); border: 1px solid var(--border);">
                 ${point.image_url
-                    ? `<img src="${escapeHTML(point.image_url)}" class="w-full h-full object-contain">`
-                    : '<div class="p-8 text-center text-slate-400 dark:text-slate-600"><svg class="w-12 h-12 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><p class="font-bold text-xs uppercase tracking-wider">KHÔNG CÓ ẢNH</p></div>'
+                    ? `<img src="${escapeHTML(point.image_url)}" alt="${escapeHTML(point.name || 'Điểm thu gom')}" class="w-full h-full object-contain">`
+                    : '<p class="p-8 text-center text-[13px]" style="color: var(--text-muted);">Không có ảnh</p>'
                 }
             </div>
-            <div class="space-y-3">
-                <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tên điểm thu gom</span>
-                    <p class="text-lg font-bold text-slate-900 dark:text-white mt-1 font-heading">${escapeHTML(point.name || 'Chưa đặt tên')}</p>
+            <dl class="divide-y" style="border-color: var(--border);">
+                <div class="pb-3">
+                    <dt class="text-[13px]" style="color: var(--text-muted);">Tên điểm thu gom</dt>
+                    <dd class="text-[15px] font-semibold mt-0.5" style="color: var(--text-primary);">${escapeHTML(point.name || 'Chưa đặt tên')}</dd>
                 </div>
-                <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Loại điểm</span>
-                    <div class="mt-1.5">${getCPTypeBadge(point.point_type)}</div>
+                <div class="py-3" style="border-color: var(--border);">
+                    <dt class="text-[13px]" style="color: var(--text-muted);">Loại điểm</dt>
+                    <dd class="mt-1">${getCPTypeBadge(point.point_type)}</dd>
                 </div>
-                <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Trạng thái</span>
-                    <div class="mt-1.5">
+                <div class="pt-3" style="border-color: var(--border);">
+                    <dt class="text-[13px]" style="color: var(--text-muted);">Trạng thái</dt>
+                    <dd class="mt-1">
                         ${point.is_verified
-                            ? '<span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30">Đã duyệt</span>'
-                            : '<span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30">Chờ duyệt</span>'
+                            ? '<span class="status-dot status-dot-success">Đã duyệt</span>'
+                            : '<span class="status-dot status-dot-warning">Chờ duyệt</span>'
                         }
-                    </div>
+                    </dd>
                 </div>
-            </div>
+            </dl>
         </div>
-        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Địa chỉ</span>
-            <p class="text-slate-700 dark:text-slate-300 text-sm mt-1 leading-relaxed">${escapeHTML(point.address || 'Chưa có địa chỉ')}</p>
+        <div class="pt-4" style="border-top: 1px solid var(--border);">
+            <p class="text-[13px] font-medium" style="color: var(--text-muted);">Địa chỉ</p>
+            <p class="text-sm mt-1 leading-relaxed" style="color: var(--text-primary);">${escapeHTML(point.address || 'Chưa có địa chỉ')}</p>
         </div>
         ${point.description ? `
-        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mô tả</span>
-            <p class="text-slate-700 dark:text-slate-300 text-sm mt-1 leading-relaxed">${escapeHTML(point.description)}</p>
+        <div class="pt-4" style="border-top: 1px solid var(--border);">
+            <p class="text-[13px] font-medium" style="color: var(--text-muted);">Mô tả</p>
+            <p class="text-sm mt-1 leading-relaxed" style="color: var(--text-secondary);">${escapeHTML(point.description)}</p>
         </div>
         ` : ''}
-        <div class="grid grid-cols-2 gap-3">
-            <div class="bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
-                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Người đóng góp</span>
-                <p class="text-emerald-700 dark:text-emerald-400 font-bold text-xs sm:text-sm mt-0.5 truncate">${escapeHTML(contributorName)}</p>
+        <div class="pt-4 grid grid-cols-2 gap-4" style="border-top: 1px solid var(--border);">
+            <div>
+                <p class="text-[13px]" style="color: var(--text-muted);">Người đóng góp</p>
+                <p class="text-sm font-medium mt-0.5 truncate" style="color: var(--text-primary);">${escapeHTML(contributorName)}</p>
             </div>
-            <div class="bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
-                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Ngày gửi</span>
-                <p class="text-slate-700 dark:text-slate-300 font-medium text-xs sm:text-sm mt-0.5">${createdDate}</p>
+            <div>
+                <p class="text-[13px]" style="color: var(--text-muted);">Ngày gửi</p>
+                <p class="text-sm tabular-nums mt-0.5" style="color: var(--text-secondary);">${createdDate}</p>
             </div>
         </div>
         ${!point.is_verified ? `
-        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex gap-3">
-            <button onclick="approveCPFromModal('${escapeHTML(point.id)}')" class="flex-[2] bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm transition shadow-sm">DUYỆT ĐIỂM THU GOM</button>
-            <button onclick="rejectCPFromModal('${escapeHTML(point.id)}')" class="flex-1 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 py-3 rounded-xl font-bold text-sm transition">TỪ CHỐI</button>
+        <div class="pt-4 flex justify-end gap-2.5" style="border-top: 1px solid var(--border);">
+            <button onclick="rejectCPFromModal('${escapeHTML(point.id)}')" class="btn-danger-soft h-9 px-4 text-sm">Từ chối</button>
+            <button onclick="approveCPFromModal('${escapeHTML(point.id)}')" class="btn-primary h-9 px-5 text-sm">Duyệt điểm thu gom</button>
         </div>
         ` : ''}
     `;
@@ -1347,10 +1341,10 @@ window.changeQPage = (delta) => {
 };
 
 const WASTE_GROUP_CONFIG = {
-    1: { id: 1, code: 'recyclable', name: 'Tái chế', badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' },
-    2: { id: 2, code: 'organic', name: 'Hữu cơ', badgeClass: 'bg-lime-500/10 text-lime-400 border-lime-500/30' },
-    3: { id: 3, code: 'hazardous', name: 'Nguy hại', badgeClass: 'bg-rose-500/10 text-rose-400 border-rose-500/30' },
-    4: { id: 4, code: 'trash', name: 'Không tái chế', badgeClass: 'bg-amber-500/10 text-amber-400 border-amber-500/30' }
+    1: { id: 1, code: 'recyclable', name: 'Rác tái chế', dotClass: 'status-dot-success' },
+    2: { id: 2, code: 'organic', name: 'Rác hữu cơ', dotClass: 'status-dot-success' },
+    3: { id: 3, code: 'hazardous', name: 'Rác nguy hại', dotClass: 'status-dot-danger' },
+    4: { id: 4, code: 'trash', name: 'Không tái chế', dotClass: 'status-dot-warning' }
 };
 
 function resolveQuestionGroupId(q) {
@@ -1413,13 +1407,13 @@ function renderGameQuestions(questions) {
     grid.innerHTML = '';
 
     if (!questions || questions.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-20 text-center text-slate-400 font-bold">Chưa có câu hỏi nào trong hệ thống</div>`;
+        grid.innerHTML = `<div class="col-span-full py-16 text-center text-sm" style="color: var(--text-muted);">Chưa có câu hỏi nào trong hệ thống.</div>`;
         return;
     }
 
     questions.forEach(q => {
-        const dict = Array.isArray(q.waste_dictionary) 
-            ? (q.waste_dictionary[0] || {}) 
+        const dict = Array.isArray(q.waste_dictionary)
+            ? (q.waste_dictionary[0] || {})
             : (q.waste_dictionary || {});
         const groupId = resolveQuestionGroupId(q);
         const groupInfo = WASTE_GROUP_CONFIG[groupId] || WASTE_GROUP_CONFIG[4];
@@ -1431,97 +1425,53 @@ function renderGameQuestions(questions) {
         const dictId = q.waste_dictionary_id || dict.id || '';
 
         const card = document.createElement('div');
-        card.className = 'glass-panel rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col hover:border-emerald-500/50 transition-all duration-300 shadow-sm';
+        card.className = 'surface-card-interactive rounded-xl overflow-hidden flex flex-col';
 
         card.innerHTML = `
-            <!-- Card Image (Clickable to Edit) -->
             <div onclick="window.openEditQuestionModal('${escapeHTML(q.id)}')"
-                class="h-44 bg-slate-100 dark:bg-slate-950 relative group overflow-hidden border-b border-slate-200 dark:border-slate-800 flex items-center justify-center cursor-pointer"
+                class="aspect-[16/10] relative overflow-hidden flex items-center justify-center cursor-pointer"
+                style="background-color: var(--bg-subtle); border-bottom: 1px solid var(--border);"
                 title="Nhấp để chỉnh sửa câu hỏi này">
                 ${imageUrl ? `
                     <img src="${escapeHTML(imageUrl)}" alt="${escapeHTML(name)}"
-                        class="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-                        onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'flex flex-col items-center justify-center h-full text-slate-400 p-4 text-center\\'><svg class=\\'w-10 h-10 mb-2 opacity-50\\' fill=\\'none\\' stroke=\\'currentColor\\' viewBox=\\'0 0 24 24\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'1.5\\' d=\\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\\'/></svg><span class=\\'text-xs font-semibold\\'>Link ảnh lỗi / Đã gỡ</span></div>';">
+                        class="w-full h-full object-cover"
+                        onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'text-[13px]\\' style=\\'color: var(--text-muted);\\'>Link ảnh lỗi</span>';">
                 ` : `
-                    <div class="flex flex-col items-center justify-center h-full text-slate-400 p-4 text-center">
-                        <svg class="w-10 h-10 mb-2 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        <span class="text-xs font-semibold">Chưa có ảnh (Bấm để thêm)</span>
-                    </div>
+                    <span class="text-[13px]" style="color: var(--text-muted);">Chưa có ảnh</span>
                 `}
-
-                <!-- Waste Group Badge -->
-                <div class="absolute top-3 left-3">
-                    <span class="px-2.5 py-1 text-[11px] font-black rounded-lg bg-slate-900/80 backdrop-blur-sm ${groupInfo.badgeClass} border">
-                        ${escapeHTML(groupName)}
-                    </span>
-                </div>
-
-                <!-- Status Badge -->
-                <div class="absolute top-3 right-3">
-                    ${isActive
-                        ? '<span class="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg bg-emerald-500 text-white shadow-sm">Đang bật</span>'
-                        : '<span class="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg bg-slate-700 text-slate-200 shadow-sm">Đã tắt</span>'
-                    }
-                </div>
-
-                <!-- Hover Edit Indicator -->
-                <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                    <span class="px-3 py-1.5 bg-slate-900/90 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 backdrop-blur-sm shadow-md">
-                        <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                        </svg>
-                        Bấm để chỉnh sửa
-                    </span>
-                </div>
             </div>
 
-            <!-- Card Body -->
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
                 <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="status-dot ${groupInfo.dotClass}">${escapeHTML(groupName)}</span>
+                        <span class="text-[13px]" style="color: ${isActive ? 'var(--accent-text)' : 'var(--text-muted)'};">${isActive ? 'Đang bật' : 'Đã tắt'}</span>
+                    </div>
                     <h3 onclick="window.openEditQuestionModal('${escapeHTML(q.id)}')"
-                        class="text-base font-bold text-slate-900 dark:text-white line-clamp-1 font-heading mb-1.5 cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400 transition"
-                        title="Bấm để chỉnh sửa: ${escapeHTML(name)}">
+                        class="text-[15px] font-semibold line-clamp-1 cursor-pointer"
+                        style="color: var(--text-primary);"
+                        title="${escapeHTML(name)}">
                         ${escapeHTML(name)}
                     </h3>
-                    <div class="min-h-[48px] bg-slate-50 dark:bg-slate-900/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/60 mb-4">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-0.5">Kiến thức / Fun Fact:</span>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 italic line-clamp-2">
-                            ${funFact ? escapeHTML(funFact) : '<span class="text-slate-400">Không có mẹo kiến thức đi kèm.</span>'}
-                        </p>
-                    </div>
+                    <p class="text-[13px] mt-1.5 line-clamp-2 min-h-[38px]" style="color: var(--text-secondary);">
+                        ${funFact ? escapeHTML(funFact) : 'Chưa có mẹo kiến thức đi kèm.'}
+                    </p>
                 </div>
 
-                <!-- Card Actions -->
-                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                    <!-- Quick Active Toggle -->
+                <div class="pt-3 flex items-center justify-between gap-2" style="border-top: 1px solid var(--border);">
                     <button onclick="window.toggleQuestionActive('${escapeHTML(q.id)}', ${isActive})"
-                        class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${isActive
-                            ? 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
-                            : 'bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'}">
-                        <span>${isActive ? '⏸ Tạm tắt' : '▶ Kích hoạt'}</span>
+                        class="btn-secondary h-8 px-2.5 text-[13px]">
+                        ${isActive ? 'Tạm tắt' : 'Kích hoạt'}
                     </button>
 
-                    <div class="flex items-center gap-2">
-                        <!-- Prominent Edit Button -->
+                    <div class="flex items-center gap-1.5">
                         <button onclick="window.openEditQuestionModal('${escapeHTML(q.id)}')"
-                            class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
-                            title="Chỉnh sửa câu hỏi này">
-                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                            </svg>
-                            <span>Sửa</span>
+                            class="btn-secondary h-8 px-3 text-[13px]">
+                            Sửa
                         </button>
-
-                        <!-- Delete Button -->
                         <button onclick="window.deleteGameQuestion('${escapeHTML(q.id)}', '${escapeHTML(dictId)}')"
-                            class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 rounded-lg text-xs font-bold transition flex items-center gap-1"
-                            title="Xóa câu hỏi khỏi Game">
-                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                            </svg>
-                            <span>Xóa</span>
+                            class="btn-danger-soft h-8 px-2.5 text-[13px]">
+                            Xóa
                         </button>
                     </div>
                 </div>
@@ -1554,17 +1504,17 @@ window.updateQuestionImagePreview = (url) => {
     const box = document.getElementById('question-preview-box');
     if (!box) return;
     if (!url || !url.trim()) {
-        box.innerHTML = '<span class="text-slate-400 text-xs font-medium">Xem trước ảnh sẽ hiển thị ở đây</span>';
+        box.innerHTML = '<span class="text-[13px]" style="color: var(--text-muted);">Xem trước ảnh hiển thị tại đây</span>';
         return;
     }
     box.innerHTML = `
         <img src="${escapeHTML(url.trim())}" alt="Xem trước" class="h-full w-full object-contain p-2"
-            onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'text-rose-500 text-xs font-semibold\\'>⚠️ URL ảnh không tải được hoặc link không hợp lệ</span>';">
+            onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'text-[13px]\\' style=\\'color: var(--danger);\\'>URL ảnh không tải được hoặc không hợp lệ</span>';">
     `;
 };
 
 window.openCreateQuestionModal = () => {
-    document.getElementById('question-modal-title').innerText = '+ Thêm câu hỏi mới vào Game';
+    document.getElementById('question-modal-title').innerText = 'Thêm câu hỏi vào Quiz';
     document.getElementById('question-id').value = '';
     document.getElementById('question-dict-id').value = '';
     document.getElementById('question-name').value = '';
@@ -1572,9 +1522,9 @@ window.openCreateQuestionModal = () => {
     document.getElementById('question-image-url').value = '';
     document.getElementById('question-funfact').value = '';
     document.getElementById('question-is-active').checked = true;
-    
+
     const saveBtn = document.getElementById('btn-save-question');
-    if (saveBtn) saveBtn.innerText = 'LƯU CÂU HỎI VÀO CSDL';
+    if (saveBtn) saveBtn.innerText = 'Lưu câu hỏi';
 
     window.updateQuestionImagePreview('');
 
@@ -1587,15 +1537,15 @@ window.openEditQuestionModal = (id) => {
     const q = allGameQuestions.find(item => item.id === id);
     if (!q) return;
 
-    const dict = Array.isArray(q.waste_dictionary) 
-        ? (q.waste_dictionary[0] || {}) 
+    const dict = Array.isArray(q.waste_dictionary)
+        ? (q.waste_dictionary[0] || {})
         : (q.waste_dictionary || {});
 
-    document.getElementById('question-modal-title').innerText = '✏️ Chỉnh sửa câu hỏi Game';
+    document.getElementById('question-modal-title').innerText = 'Chỉnh sửa câu hỏi Quiz';
     document.getElementById('question-id').value = q.id;
     document.getElementById('question-dict-id').value = q.waste_dictionary_id || dict.id || '';
     document.getElementById('question-name').value = dict.name_vi || q.payload?.name_vi || '';
-    
+
     const groupId = resolveQuestionGroupId(q);
     document.getElementById('question-group').value = String(groupId);
 
@@ -1603,9 +1553,9 @@ window.openEditQuestionModal = (id) => {
     document.getElementById('question-image-url').value = imgUrl;
     document.getElementById('question-funfact').value = dict.fun_fact || q.payload?.fun_fact || '';
     document.getElementById('question-is-active').checked = !!q.is_active;
-    
+
     const saveBtn = document.getElementById('btn-save-question');
-    if (saveBtn) saveBtn.innerText = 'CẬP NHẬT & LƯU THAY ĐỔI';
+    if (saveBtn) saveBtn.innerText = 'Cập nhật thay đổi';
 
     window.updateQuestionImagePreview(imgUrl);
 
@@ -1636,7 +1586,7 @@ window.submitQuestionForm = async () => {
 
     btn.disabled = true;
     const originalText = btn.innerText;
-    btn.innerText = 'ĐANG XỬ LÝ...';
+    btn.innerText = 'Đang xử lý...';
 
     try {
         if (qId) {

@@ -4,6 +4,22 @@ Tất cả các thay đổi đáng chú ý của module **Web Admin** sẽ đư�
 
 Định dạng theo chuẩn [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.1.4] - 2026-12-27
+
+### 🎨 Thiết kế lại Giao diện Quản trị (Minimalist Redesign)
+- **Hệ thống màu sắc & Design Tokens mới (`src/tailwind.css`, `tailwind.config.cjs`)**:
+  - Chuyển sang bảng màu trung tính khoáng (mineral stone `#f5f6f3` ở chế độ sáng và charcoal-forest `#0f1210` ở chế độ tối) kết hợp màu nhấn xanh lá rừng trầm (`#145a44` / `#2ea37c`) đạt chuẩn tương phản WCAG AA.
+  - Thống nhất sử dụng 1 họ font duy nhất (**Be Vietnam Pro**) hỗ trợ dấu tiếng Việt tốt, kết hợp `tabular-nums` cho ngày giờ, phần trăm và phân trang.
+  - Chuẩn hóa transition tường minh (`150ms–180ms`, `cubic-bezier(0.22, 1, 0.36, 1)`), loại bỏ `transition: all` và bổ sung hỗ trợ `@media (prefers-reduced-motion: reduce)`.
+- **Trang Đăng nhập (`index.html`)**:
+  - Tinh gọn bố cục đăng nhập, thay biểu tượng chữ `E` bằng icon SVG lá tối giản, bỏ khung cảnh báo emoji và nút chữ in hoa toàn bộ.
+  - Hỗ trợ nhấn `Enter` để gửi biểu mẫu đăng nhập trực tiếp, giữ nguyên luồng Email, Magic Link và chuyển đổi giao diện sáng/tối.
+- **Bảng điều khiển, Bảng dữ liệu & Modals (`dashboard.html`, `js/dashboard_ui.js`)**:
+  - Gọn lại Sidebar (`240px`) với hệ icon đơn sắc thống nhất thay cho màu cầu vồng.
+  - Loại bỏ toàn bộ nhãn `ALL CAPS` giãn chữ (`uppercase tracking-wider`), nút viết hoa toàn bộ, emoji trang trí trong tiêu đề/nút bấm và các thẻ badge nổi đè lên ảnh.
+  - Thay thế cấu trúc card lồng trong card ở các Modal chi tiết và tab Cấu hình hệ thống bằng đường phân cách `1px` và danh sách định nghĩa (`<dl>`).
+  - Chuẩn hóa hiển thị trạng thái bằng chỉ báo `.status-dot` gọn gàng trong bảng người dùng, phê duyệt đặc quyền, điểm thu gom và bộ câu hỏi Quiz.
+
 ## [0.1.3] - 2026-09-21
 
 ### 🎮 Quản lý Ngân hàng Câu hỏi Game Quiz (Game Questions Management)

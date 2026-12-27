@@ -5,12 +5,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoSort Admin - Control Center</title>
+    <title>EcoSort Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
-        if (localStorage.getItem('ecosort_theme') === 'light') {
-            document.documentElement.classList.remove('dark');
-        } else {
+        if (localStorage.getItem('ecosort_theme') === 'dark') {
             document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
         }
     </script>
     <style>
@@ -18,503 +21,484 @@
             display: none !important;
         }
     </style>
-  <script type="module" crossorigin src="/assets/dashboard-BCyzDIpU.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/auth-BN_Q-61b.js">
-  <link rel="stylesheet" crossorigin href="/assets/auth-CtCi2LJU.css">
+  <script type="module" crossorigin src="/assets/dashboard-VgzkACA1.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-DWDJQ9zl.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BAEO1NIu.css">
 </head>
 
-<body class="bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 font-sans min-h-screen relative overflow-x-hidden transition-colors duration-200">
+<body class="min-h-screen relative overflow-x-hidden">
     <!-- Auth Loader Overlay -->
-    <div id="auth-loader" class="fixed inset-0 bg-white dark:bg-[#0b0f19] z-[9999] flex flex-col items-center justify-center">
-        <div class="w-10 h-10 border-3 border-slate-200 dark:border-slate-800 border-t-emerald-600 rounded-full animate-spin mb-3"></div>
-        <p class="text-slate-500 dark:text-slate-400 font-semibold text-xs tracking-wider uppercase font-heading">Đang xác thực hệ thống EcoSort Admin...</p>
+    <div id="auth-loader" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center" style="background-color: var(--bg-page);">
+        <div class="w-6 h-6 rounded-full border-2 animate-spin mb-3" style="border-color: var(--border-strong); border-top-color: var(--accent);"></div>
+        <p class="text-[13px] font-medium" style="color: var(--text-secondary);">Đang xác thực phiên quản trị...</p>
     </div>
 
     <!-- Mobile Backdrop Overlay -->
     <div id="sidebar-backdrop" onclick="window.toggleMobileSidebar(false)"
-        class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-20 lg:hidden hidden transition-opacity duration-200"></div>
+        class="fixed inset-0 bg-black/40 z-20 lg:hidden hidden transition-opacity duration-150"></div>
 
-    <!-- Responsive Layout Shell -->
+    <!-- App Shell -->
     <div class="min-h-screen flex flex-col lg:flex-row">
-        <!-- MOBILE TOP BAR -->
-        <header class="lg:hidden sticky top-0 z-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between shadow-sm">
+        <!-- Mobile Top Bar -->
+        <header class="lg:hidden sticky top-0 z-20 px-4 h-14 flex items-center justify-between"
+            style="background-color: var(--bg-surface); border-bottom: 1px solid var(--border);">
             <div class="flex items-center gap-3">
                 <button onclick="window.toggleMobileSidebar(true)" aria-label="Mở menu điều hướng"
-                    class="p-2 -ml-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    class="p-1.5 -ml-1.5 rounded-lg transition-colors duration-150" style="color: var(--text-secondary);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
                 <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-black text-sm shadow-sm">E</div>
-                    <span class="font-bold text-slate-900 dark:text-white text-base tracking-tight font-heading">EcoSort <span class="text-emerald-600 dark:text-emerald-400 text-xs font-semibold">Admin</span></span>
+                    <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                    </svg>
+                    <span class="font-semibold text-[15px] tracking-tight" style="color: var(--text-primary);">EcoSort</span>
                 </div>
             </div>
-            <button onclick="toggleTheme()" class="mobile-theme-btn p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition">
-                <!-- Icon will update dynamically -->
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            <button onclick="toggleTheme()" class="mobile-theme-btn p-2 rounded-lg transition-colors duration-150" style="color: var(--text-secondary);" aria-label="Đổi giao diện sáng tối">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
                 </svg>
             </button>
         </header>
 
-        <!-- SIDEBAR -->
+        <!-- Sidebar -->
         <aside id="sidebar"
-            class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-5 flex flex-col h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-lg lg:shadow-none">
-            <!-- Brand Logo & Header -->
-            <div class="flex items-center justify-between mb-6 px-2">
+            class="fixed inset-y-0 left-0 z-30 w-60 flex flex-col h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-200"
+            style="background-color: var(--bg-surface); border-right: 1px solid var(--border);">
+            <!-- Brand -->
+            <div class="h-14 px-4 flex items-center justify-between shrink-0" style="border-bottom: 1px solid var(--border);">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-black text-base shadow-sm">
-                        E
-                    </div>
-                    <div>
-                        <h1 class="text-base font-bold text-slate-900 dark:text-white tracking-tight font-heading leading-tight">EcoSort Admin</h1>
-                        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider">Control Center</span>
+                    <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                    </svg>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-[15px] font-semibold tracking-tight" style="color: var(--text-primary);">EcoSort</span>
+                        <span class="text-[13px]" style="color: var(--text-muted);">Admin</span>
                     </div>
                 </div>
-                <!-- Close Button (Mobile Only) -->
-                <button onclick="window.toggleMobileSidebar(false)" class="lg:hidden p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                <button onclick="window.toggleMobileSidebar(false)" class="lg:hidden p-1 rounded-md" style="color: var(--text-muted);" aria-label="Đóng menu">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
 
-            <!-- Navigation Buttons -->
-            <nav class="flex-1 space-y-1.5 overflow-y-auto pr-1">
+            <!-- Navigation -->
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
                 <button onclick="switchTab('submissions')" id="btn-submissions"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 font-semibold text-sm transition flex items-center gap-3 sidebar-active">
-                    <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    class="sidebar-item sidebar-active w-full text-left px-3 py-2 text-sm flex items-center gap-2.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                     </svg>
                     <span>Báo cáo rác</span>
                 </button>
 
                 <button onclick="switchTab('users')" id="btn-users"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 font-semibold text-sm transition flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100">
-                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    class="sidebar-item w-full text-left px-3 py-2 text-sm flex items-center gap-2.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                     </svg>
                     <span>Người dùng</span>
                 </button>
 
                 <button onclick="switchTab('privileged_actions')" id="btn-privileged_actions"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 font-semibold text-sm transition flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100">
-                    <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04m17.236 0a11.955 11.955 0 01-11 11.21 11.955 11.955 0 01-11-11.21M3 7l9 6 9-6"></path>
+                    class="sidebar-item w-full text-left px-3 py-2 text-sm flex items-center gap-2.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04m17.236 0a11.955 11.955 0 01-11 11.21 11.955 11.955 0 01-11-11.21M3 7l9 6 9-6"></path>
                     </svg>
-                    <span>Hành động đặc quyền</span>
-                </button>
-
-                <button onclick="switchTab('settings')" id="btn-settings"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 font-semibold text-sm transition flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100">
-                    <svg class="w-4 h-4 text-purple-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                    </svg>
-                    <span>Cài đặt hệ thống</span>
+                    <span>Phê duyệt đặc quyền</span>
                 </button>
 
                 <button onclick="switchTab('collection_points')" id="btn-collection_points"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 font-semibold text-sm transition flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100">
-                    <svg class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    class="sidebar-item w-full text-left px-3 py-2 text-sm flex items-center gap-2.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                     <span>Điểm thu gom</span>
                 </button>
 
                 <button onclick="switchTab('game_questions')" id="btn-game_questions"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 font-semibold text-sm transition flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100">
-                    <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    class="sidebar-item w-full text-left px-3 py-2 text-sm flex items-center gap-2.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
-                    <span>Bộ câu hỏi Game</span>
+                    <span>Bộ câu hỏi Quiz</span>
+                </button>
+
+                <button onclick="switchTab('settings')" id="btn-settings"
+                    class="sidebar-item w-full text-left px-3 py-2 text-sm flex items-center gap-2.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span>Cấu hình hệ thống</span>
                 </button>
             </nav>
 
-            <!-- Bottom User & Controls -->
-            <div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+            <!-- Account & Utilities -->
+            <div class="p-3 space-y-2 shrink-0" style="border-top: 1px solid var(--border);">
+                <div class="px-2 py-1">
+                    <p class="text-[13px]" style="color: var(--text-muted);">Tài khoản</p>
+                    <p id="admin-email" class="text-[13px] font-medium truncate" style="color: var(--text-primary);"></p>
+                </div>
+
                 <button onclick="toggleTheme()" id="theme-toggle-btn"
-                    class="w-full mb-3 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 py-2.5 rounded-xl font-semibold text-xs border border-slate-200 dark:border-slate-700/60 transition flex items-center justify-center gap-2">
+                    class="btn-secondary w-full py-2 px-3 text-[13px] flex items-center justify-center gap-2">
                     <!-- Dynamic Theme Icon & Label -->
                 </button>
 
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 mb-2.5">
-                    <p class="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Đăng nhập bởi</p>
-                    <p id="admin-email" class="text-xs text-slate-800 dark:text-emerald-400 font-semibold truncate mt-0.5"></p>
-                </div>
-
                 <button onclick="handleLogout()"
-                    class="w-full bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 py-2.5 rounded-xl font-semibold text-xs hover:bg-rose-50 dark:hover:bg-rose-500/20 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700/60 transition">
+                    class="sidebar-item w-full py-2 px-3 text-[13px] text-center" style="color: var(--text-secondary);">
                     Đăng xuất
                 </button>
             </div>
         </aside>
 
-        <!-- MAIN CONTENT AREA -->
-        <main class="flex-1 min-w-0 lg:ml-64 p-4 sm:p-6 lg:p-8 min-h-screen">
-            <!-- TAB 1: SUBMISSIONS -->
-            <section id="tab-submissions" class="tab-content">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading">Duyệt rác</h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">Thẩm định dữ liệu phân loại rác từ AI & Người dùng</p>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <select id="filter-status" onchange="fetchSubmissions()"
-                            class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500 shadow-sm transition">
-                            <option value="pending_review">Chờ duyệt</option>
-                            <option value="approved">Đã duyệt</option>
-                            <option value="rejected">Đã từ chối</option>
-                        </select>
-                        <button onclick="fetchSubmissions()"
-                            class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl font-bold text-sm transition shadow-sm">
-                            Làm mới
-                        </button>
-                    </div>
-                </div>
+        <!-- Main Workspace -->
+        <main class="flex-1 min-w-0 lg:ml-60 px-4 py-6 sm:px-8 sm:py-8">
+            <div class="max-w-6xl mx-auto">
 
-                <div id="loader-submissions" class="text-center py-20 hidden">
-                    <div class="animate-spin inline-block w-8 h-8 border-3 border-slate-200 dark:border-slate-800 border-t-emerald-600 rounded-full mb-3"></div>
-                    <p class="text-slate-500 dark:text-slate-400 font-medium text-sm">Đang nạp dữ liệu báo cáo rác...</p>
-                </div>
-                <div id="grid-submissions" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"></div>
-            </section>
-
-            <!-- TAB 2: USERS -->
-            <section id="tab-users" class="tab-content hidden">
-                <div class="flex justify-between items-center mb-6">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading">Quản lý Người dùng</h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">Hệ thống phân quyền & kiểm soát truy cập</p>
-                    </div>
-                </div>
-
-                <!-- Toolbar -->
-                <div class="glass-panel p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center mb-6">
-                    <div class="flex-1 min-w-[240px]">
-                        <input type="text" id="filter-user-search" placeholder="Tìm theo Email, Tên hiển thị..."
-                            class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-emerald-500 transition">
-                    </div>
-                    <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
-                        <select id="filter-user-role"
-                            class="flex-1 sm:flex-initial bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
-                            <option value="">Tất cả Vai trò</option>
-                            <option value="user">User</option>
-                            <option value="admin">Admin</option>
-                            <option value="super_admin">Super Admin</option>
-                        </select>
-                        <select id="filter-user-status"
-                            class="flex-1 sm:flex-initial bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
-                            <option value="">Tất cả Trạng thái</option>
-                            <option value="active">Đang hoạt động</option>
-                            <option value="locked">Bị khóa (Banned)</option>
-                        </select>
-                        <button onclick="fetchUsers(1)"
-                            class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl font-bold text-sm transition shadow-sm flex items-center justify-center gap-1.5">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                            </svg>
-                            <span>Lọc</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="glass-panel rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[700px]">
-                            <thead>
-                                <tr class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-                                    <th class="p-4 font-bold">Người dùng</th>
-                                    <th class="p-4 font-bold text-center">Vai trò</th>
-                                    <th class="p-4 font-bold text-center">Trạng thái</th>
-                                    <th class="p-4 font-bold">Đăng nhập lần cuối</th>
-                                    <th class="p-4 font-bold text-right">Thao tác</th>
-                                </tr>
-                            </thead>
-                            <tbody id="table-users" class="divide-y divide-slate-200 dark:divide-slate-800/60">
-                                <!-- Loaded via JS -->
-                            </tbody>
-                        </table>
-                        <div id="loader-users" class="text-center py-16 hidden">
-                            <div class="animate-spin inline-block w-8 h-8 border-3 border-slate-200 dark:border-slate-800 border-t-emerald-600 rounded-full mb-3"></div>
-                            <p class="text-slate-500 dark:text-slate-400 font-medium text-sm">Đang tải danh sách người dùng...</p>
+                <!-- TAB 1: SUBMISSIONS -->
+                <section id="tab-submissions" class="tab-content">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6" style="border-bottom: 1px solid var(--border);">
+                        <div>
+                            <h2 class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">Báo cáo phân loại rác</h2>
+                            <p class="text-sm mt-1" style="color: var(--text-secondary);">Thẩm định ảnh phân loại từ người dùng và cập nhật từ điển rác thải.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="filter-status" onchange="fetchSubmissions()" class="field-input h-9 px-3 w-auto text-[13px] font-medium">
+                                <option value="pending_review">Chờ duyệt</option>
+                                <option value="approved">Đã duyệt</option>
+                                <option value="rejected">Đã từ chối</option>
+                            </select>
+                            <button onclick="fetchSubmissions()" class="btn-secondary h-9 px-3.5 text-[13px] shrink-0">
+                                Làm mới
+                            </button>
                         </div>
                     </div>
-                    <!-- Pagination -->
-                    <div class="p-4 bg-slate-50/50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                        <span id="user-page-info" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Đang tải...</span>
-                        <div class="flex gap-2">
-                            <button onclick="changeUserPage(-1)" id="btn-user-prev" disabled
-                                class="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">Trước</button>
-                            <button onclick="changeUserPage(1)" id="btn-user-next" disabled
-                                class="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">Sau</button>
+
+                    <div id="loader-submissions" class="text-center py-20 hidden">
+                        <div class="inline-block w-6 h-6 rounded-full border-2 animate-spin mb-2.5" style="border-color: var(--border-strong); border-top-color: var(--accent);"></div>
+                        <p class="text-[13px]" style="color: var(--text-secondary);">Đang tải danh sách báo cáo...</p>
+                    </div>
+                    <div id="grid-submissions" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+                </section>
+
+                <!-- TAB 2: USERS -->
+                <section id="tab-users" class="tab-content hidden">
+                    <div class="pb-6 mb-6" style="border-bottom: 1px solid var(--border);">
+                        <h2 class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">Người dùng</h2>
+                        <p class="text-sm mt-1" style="color: var(--text-secondary);">Quản lý tài khoản, vai trò và trạng thái truy cập hệ thống.</p>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center mb-5">
+                        <div class="flex-1 min-w-[220px]">
+                            <input type="text" id="filter-user-search" placeholder="Tìm theo email hoặc tên hiển thị..."
+                                onkeydown="if(event.key==='Enter') fetchUsers(1)"
+                                class="field-input h-9 px-3 text-sm">
+                        </div>
+                        <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                            <select id="filter-user-role" class="field-input h-9 px-3 text-[13px] w-auto">
+                                <option value="">Tất cả vai trò</option>
+                                <option value="user">User</option>
+                                <option value="admin">Admin</option>
+                                <option value="super_admin">Super Admin</option>
+                            </select>
+                            <select id="filter-user-status" class="field-input h-9 px-3 text-[13px] w-auto">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="active">Đang hoạt động</option>
+                                <option value="locked">Bị khóa</option>
+                            </select>
+                            <button onclick="fetchUsers(1)" class="btn-primary h-9 px-4 text-[13px] shrink-0">
+                                Lọc
+                            </button>
                         </div>
                     </div>
-                </div>
-            </section>
 
-            <!-- TAB 3: PRIVILEGED ACTIONS -->
-            <section id="tab-privileged_actions" class="tab-content hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading">Hành động Đặc quyền</h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">Cơ chế phê duyệt hai bước cho các tác vụ nhạy cảm</p>
+                    <div class="surface-card rounded-xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse min-w-[680px]">
+                                <thead>
+                                    <tr class="text-[13px] font-medium" style="background-color: var(--bg-subtle); color: var(--text-secondary); border-bottom: 1px solid var(--border);">
+                                        <th class="py-3 px-4 font-medium">Người dùng</th>
+                                        <th class="py-3 px-4 font-medium">Vai trò</th>
+                                        <th class="py-3 px-4 font-medium">Trạng thái</th>
+                                        <th class="py-3 px-4 font-medium">Đăng nhập gần nhất</th>
+                                        <th class="py-3 px-4 font-medium text-right">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-users">
+                                    <!-- Loaded via JS -->
+                                </tbody>
+                            </table>
+                            <div id="loader-users" class="text-center py-16 hidden">
+                                <div class="inline-block w-6 h-6 rounded-full border-2 animate-spin mb-2.5" style="border-color: var(--border-strong); border-top-color: var(--accent);"></div>
+                                <p class="text-[13px]" style="color: var(--text-secondary);">Đang tải danh sách người dùng...</p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-3 flex justify-between items-center" style="border-top: 1px solid var(--border); background-color: var(--bg-subtle);">
+                            <span id="user-page-info" class="text-[13px] tabular-nums" style="color: var(--text-secondary);">Đang tải...</span>
+                            <div class="flex gap-2">
+                                <button onclick="changeUserPage(-1)" id="btn-user-prev" disabled class="btn-secondary h-8 px-3 text-[13px]">Trước</button>
+                                <button onclick="changeUserPage(1)" id="btn-user-next" disabled class="btn-secondary h-8 px-3 text-[13px]">Sau</button>
+                            </div>
+                        </div>
                     </div>
-                    <button onclick="openCreatePAModal()"
-                        class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition shadow-sm flex items-center justify-center gap-2">
-                        <span>+ Tạo yêu cầu mới</span>
-                    </button>
-                </div>
+                </section>
 
-                <!-- Toolbar -->
-                <div class="glass-panel p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex justify-between items-center mb-6">
-                    <div class="flex gap-2">
-                        <select id="filter-pa-state" onchange="fetchPrivilegedActions(1)"
-                            class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
-                            <option value="">Tất cả Trạng thái</option>
+                <!-- TAB 3: PRIVILEGED ACTIONS -->
+                <section id="tab-privileged_actions" class="tab-content hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6" style="border-bottom: 1px solid var(--border);">
+                        <div>
+                            <h2 class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">Phê duyệt đặc quyền</h2>
+                            <p class="text-sm mt-1" style="color: var(--text-secondary);">Quy trình duyệt hai bước cho các tác vụ nhạy cảm trên hệ thống.</p>
+                        </div>
+                        <button onclick="openCreatePAModal()" class="btn-primary h-9 px-4 text-[13px] shrink-0">
+                            Tạo yêu cầu mới
+                        </button>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="flex justify-between items-center gap-3 mb-5">
+                        <select id="filter-pa-state" onchange="fetchPrivilegedActions(1)" class="field-input h-9 px-3 text-[13px] w-auto">
+                            <option value="">Tất cả trạng thái</option>
                             <option value="draft">Bản thảo</option>
                             <option value="awaiting_second_approval">Chờ duyệt lần 2</option>
-                            <option value="approved">Đã duyệt (Chờ thực thi)</option>
+                            <option value="approved">Đã duyệt (chờ thực thi)</option>
                             <option value="rejected">Đã từ chối</option>
                             <option value="executed">Đã thực thi</option>
                         </select>
-                    </div>
-                    <button onclick="fetchPrivilegedActions(1)"
-                        class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white px-4 py-2 rounded-xl font-bold text-sm transition">Làm mới</button>
-                </div>
-
-                <div class="glass-panel rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[700px]">
-                            <thead>
-                                <tr class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-                                    <th class="p-4 font-bold">Hành động</th>
-                                    <th class="p-4 font-bold text-center">Người yêu cầu</th>
-                                    <th class="p-4 font-bold text-center">Trạng thái</th>
-                                    <th class="p-4 font-bold">Ngày tạo</th>
-                                    <th class="p-4 font-bold text-right">Thao tác</th>
-                                </tr>
-                            </thead>
-                            <tbody id="table-privileged-actions" class="divide-y divide-slate-200 dark:divide-slate-800/60">
-                                <!-- Loaded via JS -->
-                            </tbody>
-                        </table>
-                        <div id="loader-privileged-actions" class="text-center py-16 hidden">
-                            <div class="animate-spin inline-block w-8 h-8 border-3 border-slate-200 dark:border-slate-800 border-t-emerald-600 rounded-full mb-3"></div>
-                            <p class="text-slate-500 dark:text-slate-400 font-medium text-sm">Đang tải danh sách yêu cầu...</p>
-                        </div>
-                    </div>
-                    <!-- Pagination -->
-                    <div class="p-4 bg-slate-50/50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                        <span id="pa-page-info" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Đang tải...</span>
-                        <div class="flex gap-2">
-                            <button onclick="changePAPage(-1)" id="btn-pa-prev" disabled
-                                class="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">Trước</button>
-                            <button onclick="changePAPage(1)" id="btn-pa-next" disabled
-                                class="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">Sau</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- TAB 4: SYSTEM SETTINGS -->
-            <section id="tab-settings" class="tab-content hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading">Cấu hình Hệ thống</h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">Quản lý trạng thái vận hành và các tham số tính năng</p>
-                    </div>
-                    <div id="settings-status-badge">
-                        <!-- Role Badge (Admin vs Super Admin) -->
-                    </div>
-                </div>
-
-                <div id="loader-settings" class="text-center py-20 hidden">
-                    <div class="animate-spin inline-block w-8 h-8 border-3 border-slate-200 dark:border-slate-800 border-t-emerald-600 rounded-full mb-3"></div>
-                    <p class="text-slate-500 dark:text-slate-400 font-medium text-sm">Đang tải cấu hình...</p>
-                </div>
-
-                <div id="settings-form-container" class="space-y-6 hidden">
-                    <!-- Section 1: Maintenance & Kill Switch -->
-                    <div class="glass-panel p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 font-heading">
-                            <span>🛠️</span> Trạng thái vận hành (Maintenance & Kill Switch)
-                        </h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                            <label class="flex items-start gap-3.5 p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-slate-300 dark:hover:border-slate-700 transition">
-                                <input type="checkbox" id="setting-maint-enabled" class="w-4 h-4 mt-0.5 text-emerald-600 rounded border-slate-300 dark:border-slate-700 focus:ring-emerald-500">
-                                <div>
-                                    <p class="font-bold text-slate-900 dark:text-slate-200 text-sm">Chế độ bảo trì (Maintenance Mode)</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Khi bật, chỉ tài khoản Admin mới có thể đăng nhập và sử dụng hệ thống.</p>
-                                </div>
-                            </label>
-
-                            <label class="flex items-start gap-3.5 p-4 bg-rose-50/50 dark:bg-rose-950/20 rounded-xl border border-rose-200 dark:border-rose-900/40 cursor-pointer hover:border-rose-300 dark:hover:border-rose-800/60 transition">
-                                <input type="checkbox" id="setting-maint-killswitch" class="w-4 h-4 mt-0.5 text-rose-600 rounded border-rose-300 dark:border-rose-800 focus:ring-rose-500">
-                                <div>
-                                    <p class="font-bold text-rose-700 dark:text-rose-400 text-sm">Ngắt khẩn cấp (Kill Switch)</p>
-                                    <p class="text-xs text-rose-600/80 dark:text-rose-400/80 mt-1 font-semibold uppercase">Vô hiệu hóa toàn bộ API ghi của ứng dụng đối với người dùng thông thường.</p>
-                                </div>
-                            </label>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Thông báo hiển thị khi bảo trì</label>
-                            <textarea id="setting-maint-message" rows="2" placeholder="Nhập thông báo hiển thị cho người dùng khi hệ thống bảo trì..."
-                                class="w-full p-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-slate-100 resize-none"></textarea>
-                        </div>
-                    </div>
-
-                    <!-- Section 2: Points configuration -->
-                    <div class="glass-panel p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 font-heading">
-                            <span>🏆</span> Cơ cấu điểm thưởng (Gamification Points)
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Điểm quét rác cơ bản</label>
-                                <input type="number" id="setting-points-base" class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Điểm trả lời Quiz đúng</label>
-                                <input type="number" id="setting-points-correct" class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Hệ số streak bonus (mỗi ngày)</label>
-                                <input type="number" id="setting-points-streak" class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Section 3: Gemini model configuration -->
-                    <div class="glass-panel p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 font-heading">
-                            <span>🧠</span> Cấu hình Trí tuệ nhân tạo (AI Gemini Model)
-                        </h3>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Tên Model Gemini sử dụng</label>
-                            <input type="text" id="setting-gemini-model" placeholder="Ví dụ: gemini-3.8-flash hoặc gemini-2.5-flash"
-                                class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white">
-                        </div>
-                    </div>
-
-                    <!-- Save action -->
-                    <div class="flex justify-end pt-2" id="settings-save-container">
-                        <button onclick="saveSystemSettings()" id="btn-save-settings"
-                            class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl font-bold text-sm tracking-wide shadow-sm transition active:scale-95">
-                            LƯU CẤU HÌNH HỆ THỐNG
+                        <button onclick="fetchPrivilegedActions(1)" class="btn-secondary h-9 px-3.5 text-[13px]">
+                            Làm mới
                         </button>
                     </div>
-                </div>
-            </section>
 
-            <!-- TAB 5: COLLECTION POINTS -->
-            <section id="tab-collection_points" class="tab-content hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading">Điểm thu gom Cộng đồng</h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">Duyệt và quản lý các điểm rác do người dùng đóng góp trên bản đồ</p>
+                    <div class="surface-card rounded-xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse min-w-[680px]">
+                                <thead>
+                                    <tr class="text-[13px] font-medium" style="background-color: var(--bg-subtle); color: var(--text-secondary); border-bottom: 1px solid var(--border);">
+                                        <th class="py-3 px-4 font-medium">Hành động</th>
+                                        <th class="py-3 px-4 font-medium">Người yêu cầu</th>
+                                        <th class="py-3 px-4 font-medium">Trạng thái</th>
+                                        <th class="py-3 px-4 font-medium">Ngày tạo</th>
+                                        <th class="py-3 px-4 font-medium text-right">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-privileged-actions">
+                                    <!-- Loaded via JS -->
+                                </tbody>
+                            </table>
+                            <div id="loader-privileged-actions" class="text-center py-16 hidden">
+                                <div class="inline-block w-6 h-6 rounded-full border-2 animate-spin mb-2.5" style="border-color: var(--border-strong); border-top-color: var(--accent);"></div>
+                                <p class="text-[13px]" style="color: var(--text-secondary);">Đang tải danh sách yêu cầu...</p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-3 flex justify-between items-center" style="border-top: 1px solid var(--border); background-color: var(--bg-subtle);">
+                            <span id="pa-page-info" class="text-[13px] tabular-nums" style="color: var(--text-secondary);">Đang tải...</span>
+                            <div class="flex gap-2">
+                                <button onclick="changePAPage(-1)" id="btn-pa-prev" disabled class="btn-secondary h-8 px-3 text-[13px]">Trước</button>
+                                <button onclick="changePAPage(1)" id="btn-pa-next" disabled class="btn-secondary h-8 px-3 text-[13px]">Sau</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2.5">
-                        <select id="filter-cp-verified" onchange="fetchCollectionPoints(1)"
-                            class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
-                            <option value="">Tất cả Trạng thái</option>
-                            <option value="false" selected>Chờ duyệt</option>
-                            <option value="true">Đã duyệt</option>
-                        </select>
-                        <button onclick="fetchCollectionPoints(1)"
-                            class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl font-bold text-sm transition shadow-sm">Làm mới</button>
+                </section>
+
+                <!-- TAB 4: SYSTEM SETTINGS -->
+                <section id="tab-settings" class="tab-content hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6" style="border-bottom: 1px solid var(--border);">
+                        <div>
+                            <h2 class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">Cấu hình hệ thống</h2>
+                            <p class="text-sm mt-1" style="color: var(--text-secondary);">Quản lý trạng thái vận hành, cơ cấu điểm thưởng và mô hình AI.</p>
+                        </div>
+                        <div id="settings-status-badge"></div>
                     </div>
-                </div>
 
-                <div id="loader-collection-points" class="text-center py-20 hidden">
-                    <div class="animate-spin inline-block w-8 h-8 border-3 border-slate-200 dark:border-slate-800 border-t-emerald-600 rounded-full mb-3"></div>
-                    <p class="text-slate-500 dark:text-slate-400 font-medium text-sm">Đang tải danh sách điểm thu gom...</p>
-                </div>
-
-                <div id="grid-collection-points" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"></div>
-
-                <!-- Pagination -->
-                <div class="mt-6 glass-panel rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex justify-between items-center shadow-sm">
-                    <span id="cp-page-info" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Đang tải...</span>
-                    <div class="flex gap-2">
-                        <button onclick="changeCPPage(-1)" id="btn-cp-prev" disabled
-                            class="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">Trước</button>
-                        <button onclick="changeCPPage(1)" id="btn-cp-next" disabled
-                            class="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">Sau</button>
+                    <div id="loader-settings" class="text-center py-20 hidden">
+                        <div class="inline-block w-6 h-6 rounded-full border-2 animate-spin mb-2.5" style="border-color: var(--border-strong); border-top-color: var(--accent);"></div>
+                        <p class="text-[13px]" style="color: var(--text-secondary);">Đang tải cấu hình...</p>
                     </div>
-                </div>
-            </section>
 
-            <!-- TAB 6: GAME QUESTIONS -->
-            <section id="tab-game_questions" class="tab-content hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading">Bộ câu hỏi Game</h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">Quản lý và biên soạn ngân hàng câu hỏi phân loại rác cho trò chơi Quiz</p>
+                    <div id="settings-form-container" class="max-w-3xl surface-card rounded-xl hidden">
+                        <!-- Section 1: Maintenance & Kill Switch -->
+                        <div class="p-6 space-y-5">
+                            <div>
+                                <h3 class="text-[15px] font-semibold" style="color: var(--text-primary);">Trạng thái vận hành</h3>
+                                <p class="text-[13px] mt-0.5" style="color: var(--text-secondary);">Kiểm soát quyền truy cập và ghi dữ liệu khi cần bảo trì khẩn cấp.</p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="setting-maint-enabled" class="w-4 h-4 mt-0.5 rounded accent-[#145a44]">
+                                    <div>
+                                        <p class="text-sm font-medium" style="color: var(--text-primary);">Chế độ bảo trì (Maintenance Mode)</p>
+                                        <p class="text-[13px] mt-0.5" style="color: var(--text-secondary);">Khi bật, chỉ tài khoản quản trị mới có thể đăng nhập và sử dụng hệ thống.</p>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start gap-3 cursor-pointer pt-2">
+                                    <input type="checkbox" id="setting-maint-killswitch" class="w-4 h-4 mt-0.5 rounded accent-[#b42318]">
+                                    <div>
+                                        <p class="text-sm font-medium" style="color: var(--danger);">Ngắt khẩn cấp (Kill Switch)</p>
+                                        <p class="text-[13px] mt-0.5" style="color: var(--text-secondary);">Vô hiệu hóa toàn bộ API ghi của ứng dụng đối với người dùng thông thường.</p>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div>
+                                <label for="setting-maint-message" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Thông báo khi bảo trì</label>
+                                <textarea id="setting-maint-message" rows="2" placeholder="Nhập thông báo hiển thị cho người dùng khi hệ thống bảo trì..."
+                                    class="field-input p-3 resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Points configuration -->
+                        <div class="p-6 space-y-4" style="border-top: 1px solid var(--border);">
+                            <div>
+                                <h3 class="text-[15px] font-semibold" style="color: var(--text-primary);">Cơ cấu điểm thưởng</h3>
+                                <p class="text-[13px] mt-0.5" style="color: var(--text-secondary);">Thiết lập số điểm cộng khi người dùng quét rác và trả lời Quiz.</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="setting-points-base" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Điểm quét rác cơ bản</label>
+                                    <input type="number" id="setting-points-base" class="field-input h-9 px-3 tabular-nums">
+                                </div>
+                                <div>
+                                    <label for="setting-points-correct" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Điểm trả lời Quiz đúng</label>
+                                    <input type="number" id="setting-points-correct" class="field-input h-9 px-3 tabular-nums">
+                                </div>
+                                <div>
+                                    <label for="setting-points-streak" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Hệ số chuỗi ngày (streak)</label>
+                                    <input type="number" id="setting-points-streak" class="field-input h-9 px-3 tabular-nums">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Gemini model configuration -->
+                        <div class="p-6 space-y-4" style="border-top: 1px solid var(--border);">
+                            <div>
+                                <h3 class="text-[15px] font-semibold" style="color: var(--text-primary);">Mô hình AI phân loại</h3>
+                                <p class="text-[13px] mt-0.5" style="color: var(--text-secondary);">Định danh mô hình Gemini được gọi khi thẩm định ảnh rác.</p>
+                            </div>
+                            <div>
+                                <label for="setting-gemini-model" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Tên model Gemini</label>
+                                <input type="text" id="setting-gemini-model" placeholder="Ví dụ: gemini-4-hydrogen hoặc gemini-3.8-flash"
+                                    class="field-input h-9 px-3">
+                            </div>
+                        </div>
+
+                        <!-- Save action -->
+                        <div class="px-6 py-4 flex justify-end" id="settings-save-container" style="border-top: 1px solid var(--border); background-color: var(--bg-subtle);">
+                            <button onclick="saveSystemSettings()" id="btn-save-settings" class="btn-primary h-9 px-5 text-sm">
+                                Lưu cấu hình
+                            </button>
+                        </div>
                     </div>
-                    <button onclick="openCreateQuestionModal()"
-                        class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition shadow-sm flex items-center justify-center gap-2">
-                        <span>+ Thêm câu hỏi mới</span>
-                    </button>
-                </div>
+                </section>
 
-                <!-- Toolbar -->
-                <div class="glass-panel p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center mb-6">
-                    <div class="flex-1 min-w-[240px]">
-                        <input type="text" id="filter-q-search" oninput="filterQuestionsClient()" placeholder="Tìm theo tên vật phẩm rác..."
-                            class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-emerald-500 transition">
+                <!-- TAB 5: COLLECTION POINTS -->
+                <section id="tab-collection_points" class="tab-content hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6" style="border-bottom: 1px solid var(--border);">
+                        <div>
+                            <h2 class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">Điểm thu gom cộng đồng</h2>
+                            <p class="text-sm mt-1" style="color: var(--text-secondary);">Kiểm duyệt các điểm thu gom rác do người dùng đóng góp lên bản đồ.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="filter-cp-verified" onchange="fetchCollectionPoints(1)" class="field-input h-9 px-3 w-auto text-[13px] font-medium">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="false" selected>Chờ duyệt</option>
+                                <option value="true">Đã duyệt</option>
+                            </select>
+                            <button onclick="fetchCollectionPoints(1)" class="btn-secondary h-9 px-3.5 text-[13px] shrink-0">Làm mới</button>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
-                        <select id="filter-q-group" onchange="fetchGameQuestions(1)"
-                            class="flex-1 sm:flex-initial bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
-                            <option value="">Tất cả Nhóm rác</option>
-                            <option value="1">1: Rác tái chế (Recyclable)</option>
-                            <option value="2">2: Rác hữu cơ (Organic)</option>
-                            <option value="3">3: Rác nguy hại (Hazardous)</option>
-                            <option value="4">4: Rác khác / Không tái chế (Trash)</option>
-                        </select>
-                        <select id="filter-q-status" onchange="fetchGameQuestions(1)"
-                            class="flex-1 sm:flex-initial bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500">
-                            <option value="">Tất cả Trạng thái</option>
-                            <option value="true">Đang bật (Hoạt động)</option>
-                            <option value="false">Đã tắt (Tạm ẩn)</option>
-                        </select>
-                        <button onclick="fetchGameQuestions(1)"
-                            class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white px-4 py-2 rounded-xl font-bold text-sm transition">Làm mới</button>
+
+                    <div id="loader-collection-points" class="text-center py-20 hidden">
+                        <div class="inline-block w-6 h-6 rounded-full border-2 animate-spin mb-2.5" style="border-color: var(--border-strong); border-top-color: var(--accent);"></div>
+                        <p class="text-[13px]" style="color: var(--text-secondary);">Đang tải danh sách điểm thu gom...</p>
                     </div>
-                </div>
 
-                <div id="loader-game-questions" class="text-center py-20 hidden">
-                    <div class="animate-spin inline-block w-8 h-8 border-3 border-slate-200 dark:border-slate-800 border-t-emerald-600 rounded-full mb-3"></div>
-                    <p class="text-slate-500 dark:text-slate-400 font-medium text-sm">Đang tải bộ câu hỏi game...</p>
-                </div>
+                    <div id="grid-collection-points" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
 
-                <div id="grid-game-questions" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"></div>
-
-                <!-- Pagination -->
-                <div class="mt-6 glass-panel rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex justify-between items-center shadow-sm">
-                    <span id="q-page-info" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Đang tải...</span>
-                    <div class="flex gap-2">
-                        <button onclick="changeQPage(-1)" id="btn-q-prev" disabled
-                            class="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">Trước</button>
-                        <button onclick="changeQPage(1)" id="btn-q-next" disabled
-                            class="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">Sau</button>
+                    <!-- Pagination -->
+                    <div class="mt-6 pt-4 flex justify-between items-center" style="border-top: 1px solid var(--border);">
+                        <span id="cp-page-info" class="text-[13px] tabular-nums" style="color: var(--text-secondary);">Đang tải...</span>
+                        <div class="flex gap-2">
+                            <button onclick="changeCPPage(-1)" id="btn-cp-prev" disabled class="btn-secondary h-8 px-3 text-[13px]">Trước</button>
+                            <button onclick="changeCPPage(1)" id="btn-cp-next" disabled class="btn-secondary h-8 px-3 text-[13px]">Sau</button>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+
+                <!-- TAB 6: GAME QUESTIONS -->
+                <section id="tab-game_questions" class="tab-content hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6" style="border-bottom: 1px solid var(--border);">
+                        <div>
+                            <h2 class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">Bộ câu hỏi Quiz</h2>
+                            <p class="text-sm mt-1" style="color: var(--text-secondary);">Biên soạn và quản lý ngân hàng câu hỏi phân loại rác cho trò chơi.</p>
+                        </div>
+                        <button onclick="openCreateQuestionModal()" class="btn-primary h-9 px-4 text-[13px] shrink-0">
+                            Thêm câu hỏi mới
+                        </button>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center mb-5">
+                        <div class="flex-1 min-w-[220px]">
+                            <input type="text" id="filter-q-search" oninput="filterQuestionsClient()" placeholder="Tìm theo tên vật phẩm rác..."
+                                class="field-input h-9 px-3 text-sm">
+                        </div>
+                        <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                            <select id="filter-q-group" onchange="fetchGameQuestions(1)" class="field-input h-9 px-3 text-[13px] w-auto">
+                                <option value="">Tất cả nhóm rác</option>
+                                <option value="1">1: Rác tái chế</option>
+                                <option value="2">2: Rác hữu cơ</option>
+                                <option value="3">3: Rác nguy hại</option>
+                                <option value="4">4: Rác không tái chế</option>
+                            </select>
+                            <select id="filter-q-status" onchange="fetchGameQuestions(1)" class="field-input h-9 px-3 text-[13px] w-auto">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="true">Đang bật</option>
+                                <option value="false">Đã tắt</option>
+                            </select>
+                            <button onclick="fetchGameQuestions(1)" class="btn-secondary h-9 px-3.5 text-[13px] shrink-0">Làm mới</button>
+                        </div>
+                    </div>
+
+                    <div id="loader-game-questions" class="text-center py-20 hidden">
+                        <div class="inline-block w-6 h-6 rounded-full border-2 animate-spin mb-2.5" style="border-color: var(--border-strong); border-top-color: var(--accent);"></div>
+                        <p class="text-[13px]" style="color: var(--text-secondary);">Đang tải bộ câu hỏi...</p>
+                    </div>
+
+                    <div id="grid-game-questions" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+                    <!-- Pagination -->
+                    <div class="mt-6 pt-4 flex justify-between items-center" style="border-top: 1px solid var(--border);">
+                        <span id="q-page-info" class="text-[13px] tabular-nums" style="color: var(--text-secondary);">Đang tải...</span>
+                        <div class="flex gap-2">
+                            <button onclick="changeQPage(-1)" id="btn-q-prev" disabled class="btn-secondary h-8 px-3 text-[13px]">Trước</button>
+                            <button onclick="changeQPage(1)" id="btn-q-next" disabled class="btn-secondary h-8 px-3 text-[13px]">Sau</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
         </main>
     </div>
 
     <!-- DETAIL MODAL -->
-    <div id="detail-modal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 z-50 hidden flex">
-        <div class="glass-modal rounded-2xl p-6 sm:p-7 w-full max-w-2xl shadow-xl animate-modal overflow-y-auto max-h-[90vh]">
-            <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Chi tiết báo cáo</h3>
-                <button onclick="closeDetailModal()"
-                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <div id="detail-modal" class="fixed inset-0 bg-black/45 items-center justify-center p-4 z-50 hidden flex">
+        <div class="surface-modal rounded-xl p-6 w-full max-w-2xl animate-modal overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center pb-4 mb-5" style="border-bottom: 1px solid var(--border);">
+                <h3 class="text-base font-semibold" style="color: var(--text-primary);">Chi tiết báo cáo</h3>
+                <button onclick="closeDetailModal()" class="p-1.5 rounded-lg transition-colors duration-150" style="color: var(--text-muted);" aria-label="Đóng">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <div id="detail-content" class="space-y-5">
@@ -524,14 +508,12 @@
     </div>
 
     <!-- APPROVE MODAL -->
-    <div id="approve-modal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 z-[60] hidden flex">
-        <div class="glass-modal rounded-2xl p-6 sm:p-7 w-full max-w-lg shadow-xl animate-modal overflow-y-auto max-h-[90vh]">
-            <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Duyệt vào từ điển</h3>
-                <button onclick="closeApproveModal()"
-                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <div id="approve-modal" class="fixed inset-0 bg-black/45 items-center justify-center p-4 z-[60] hidden flex">
+        <div class="surface-modal rounded-xl p-6 w-full max-w-lg animate-modal overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center pb-4 mb-5" style="border-bottom: 1px solid var(--border);">
+                <h3 class="text-base font-semibold" style="color: var(--text-primary);">Duyệt vào từ điển</h3>
+                <button onclick="closeApproveModal()" class="p-1.5 rounded-lg transition-colors duration-150" style="color: var(--text-muted);" aria-label="Đóng">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <form id="approve-form" class="space-y-4" onsubmit="event.preventDefault(); window.submitApproveData();">
@@ -539,87 +521,79 @@
                 <input type="hidden" id="approve-image-url">
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Tên loại rác (Tiếng Việt)</label>
-                    <input type="text" id="approve-name" required
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white">
+                    <label for="approve-name" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Tên loại rác (Tiếng Việt)</label>
+                    <input type="text" id="approve-name" required class="field-input h-9 px-3">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nhóm rác</label>
-                    <select id="approve-group" required
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-slate-100">
-                        <option value="">-- Chọn nhóm rác --</option>
+                    <label for="approve-group" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Nhóm rác</label>
+                    <select id="approve-group" required class="field-input h-9 px-3">
+                        <option value="">Chọn nhóm rác</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Kiến thức bổ sung (Fun Fact)</label>
-                    <textarea id="approve-funfact" rows="3"
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white resize-none"></textarea>
+                    <label for="approve-funfact" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Kiến thức bổ sung (Fun fact)</label>
+                    <textarea id="approve-funfact" rows="3" class="field-input p-3 resize-none"></textarea>
                 </div>
 
-                <div class="pt-2">
-                    <button type="submit" id="btn-submit-approve"
-                        class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm tracking-wide shadow-sm transition">
-                        XÁC NHẬN LƯU VÀO TỪ ĐIỂN
-                    </button>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeApproveModal()" class="btn-secondary h-9 px-4 text-sm">Hủy</button>
+                    <button type="submit" id="btn-submit-approve" class="btn-primary h-9 px-4 text-sm">Lưu vào từ điển</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- USER ACTION MODAL -->
-    <div id="user-action-modal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 z-[70] hidden flex">
-        <div class="glass-modal rounded-2xl p-6 sm:p-7 w-full max-w-lg shadow-xl animate-modal overflow-hidden relative">
-            <button onclick="closeUserActionModal()"
-                class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading mb-1">Quản lý Người dùng</h3>
-            <p id="user-action-email" class="text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-5"></p>
+    <div id="user-action-modal" class="fixed inset-0 bg-black/45 items-center justify-center p-4 z-[70] hidden flex">
+        <div class="surface-modal rounded-xl p-6 w-full max-w-md animate-modal overflow-hidden relative">
+            <div class="flex justify-between items-start pb-4 mb-5" style="border-bottom: 1px solid var(--border);">
+                <div class="min-w-0 pr-4">
+                    <h3 class="text-base font-semibold" style="color: var(--text-primary);">Quản lý người dùng</h3>
+                    <p id="user-action-email" class="text-[13px] truncate mt-0.5" style="color: var(--text-secondary);"></p>
+                </div>
+                <button onclick="closeUserActionModal()" class="p-1.5 rounded-lg transition-colors duration-150 shrink-0" style="color: var(--text-muted);" aria-label="Đóng">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
 
             <input type="hidden" id="action-user-id">
             <input type="hidden" id="action-user-locked">
 
-            <div class="space-y-4">
-                <div class="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
-                    <h4 class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">Tác vụ Bảo mật</h4>
-                    <button onclick="resetUserPassword()"
-                        class="w-full flex items-center justify-between p-3 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition text-slate-800 dark:text-slate-200 font-semibold text-xs mb-2 shadow-sm">
-                        <span>Gửi link Đặt lại mật khẩu (Email)</span>
-                        <span class="text-sky-500 font-bold">→</span>
+            <div class="space-y-5">
+                <div class="space-y-2">
+                    <p class="text-[13px] font-medium" style="color: var(--text-secondary);">Bảo mật tài khoản</p>
+                    <button onclick="resetUserPassword()" class="btn-secondary w-full flex items-center justify-between px-3.5 py-2.5 text-[13px]">
+                        <span>Gửi liên kết đặt lại mật khẩu</span>
+                        <span style="color: var(--text-muted);">→</span>
                     </button>
-                    <button onclick="viewUserAuditLogs()"
-                        class="w-full flex items-center justify-between p-3 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 transition text-slate-800 dark:text-slate-200 font-semibold text-xs shadow-sm">
-                        <span>Xem Lịch sử Hoạt động (Audit Logs)</span>
-                        <span class="text-slate-400 font-bold">→</span>
+                    <button onclick="viewUserAuditLogs()" class="btn-secondary w-full flex items-center justify-between px-3.5 py-2.5 text-[13px]">
+                        <span>Xem lịch sử hoạt động (Audit logs)</span>
+                        <span style="color: var(--text-muted);">→</span>
                     </button>
                 </div>
 
-                <div class="p-4 bg-rose-50/50 dark:bg-rose-950/20 rounded-xl border border-rose-200 dark:border-rose-900/40">
-                    <h4 class="text-[10px] font-bold text-rose-700 dark:text-rose-400 uppercase tracking-wider mb-2.5">Tác vụ Kiểm soát</h4>
+                <div class="pt-4 space-y-2.5" style="border-top: 1px solid var(--border);">
+                    <p class="text-[13px] font-medium" style="color: var(--danger);">Kiểm soát truy cập</p>
                     <div id="ban-section" class="space-y-2.5">
-                        <input type="text" id="ban-reason" placeholder="Nhập lý do khóa tài khoản (Bắt buộc)..."
-                            class="w-full p-2.5 bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 rounded-lg outline-none focus:border-rose-500 text-xs font-medium text-slate-900 dark:text-white">
-                        <button onclick="toggleBanUser()" id="btn-toggle-ban"
-                            class="w-full bg-rose-600 hover:bg-rose-500 text-white py-2.5 rounded-lg font-bold text-xs shadow-sm transition">
-                            KHÓA TÀI KHOẢN (BAN)
+                        <input type="text" id="ban-reason" placeholder="Nhập lý do khóa tài khoản (bắt buộc)..."
+                            class="field-input h-9 px-3 text-[13px]">
+                        <button onclick="toggleBanUser()" id="btn-toggle-ban" class="btn-danger w-full py-2 text-[13px]">
+                            Khóa tài khoản
                         </button>
                     </div>
                 </div>
 
-                <div class="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800" id="user-role-actions-section">
-                    <h4 class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">Vai trò & Quyền hạn (Cần Duyệt 2 Bước)</h4>
-                    <button onclick="requestRolePromotion()" id="btn-request-promote"
-                        class="w-full flex items-center justify-between p-3 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition text-slate-800 dark:text-slate-200 font-semibold text-xs mb-2 shadow-sm">
-                        <span>Đề xuất Nâng cấp lên Admin</span>
-                        <span class="text-emerald-600 dark:text-emerald-400 font-bold">↑</span>
+                <div class="pt-4 space-y-2" id="user-role-actions-section" style="border-top: 1px solid var(--border);">
+                    <p class="text-[13px] font-medium" style="color: var(--text-secondary);">Vai trò và quyền hạn (cần duyệt 2 bước)</p>
+                    <button onclick="requestRolePromotion()" id="btn-request-promote" class="btn-secondary w-full flex items-center justify-between px-3.5 py-2.5 text-[13px]">
+                        <span>Đề xuất nâng cấp lên Admin</span>
+                        <span style="color: var(--accent-text);">↑</span>
                     </button>
-                    <button onclick="requestRoleDemotion()" id="btn-request-demote"
-                        class="w-full flex items-center justify-between p-3 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-rose-500 transition text-slate-800 dark:text-slate-200 font-semibold text-xs shadow-sm">
-                        <span>Đề xuất Hạ cấp xuống User</span>
-                        <span class="text-rose-600 dark:text-rose-400 font-bold">↓</span>
+                    <button onclick="requestRoleDemotion()" id="btn-request-demote" class="btn-secondary w-full flex items-center justify-between px-3.5 py-2.5 text-[13px]">
+                        <span>Đề xuất hạ cấp xuống User</span>
+                        <span style="color: var(--danger);">↓</span>
                     </button>
                 </div>
             </div>
@@ -627,60 +601,52 @@
     </div>
 
     <!-- CREATE PRIVILEGED ACTION MODAL -->
-    <div id="create-pa-modal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 z-[75] hidden flex">
-        <div class="glass-modal rounded-2xl p-6 sm:p-7 w-full max-w-lg shadow-xl animate-modal overflow-y-auto max-h-[90vh]">
-            <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Tạo yêu cầu Đặc quyền</h3>
-                <button onclick="closeCreatePAModal()"
-                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <div id="create-pa-modal" class="fixed inset-0 bg-black/45 items-center justify-center p-4 z-[75] hidden flex">
+        <div class="surface-modal rounded-xl p-6 w-full max-w-lg animate-modal overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center pb-4 mb-5" style="border-bottom: 1px solid var(--border);">
+                <h3 class="text-base font-semibold" style="color: var(--text-primary);">Tạo yêu cầu đặc quyền</h3>
+                <button onclick="closeCreatePAModal()" class="p-1.5 rounded-lg transition-colors duration-150" style="color: var(--text-muted);" aria-label="Đóng">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <form id="create-pa-form" class="space-y-4" onsubmit="event.preventDefault(); window.submitCreatePARequest();">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Loại hành động</label>
-                    <select id="create-pa-type" required onchange="handlePATypeChange()"
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-slate-100">
-                        <option value="">-- Chọn hành động --</option>
+                    <label for="create-pa-type" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Loại hành động</label>
+                    <select id="create-pa-type" required onchange="handlePATypeChange()" class="field-input h-9 px-3">
+                        <option value="">Chọn hành động</option>
                         <option value="promote_user_admin">Nâng cấp User lên Admin</option>
                         <option value="demote_admin">Hạ cấp Admin xuống User</option>
-                        <option value="toggle_kill_switch">Bật/Tắt Kill Switch (Ngắt khẩn cấp)</option>
-                        <option value="delete_collection_point">Xóa điểm bỏ rác</option>
+                        <option value="toggle_kill_switch">Bật/Tắt Kill Switch (ngắt khẩn cấp)</option>
+                        <option value="delete_collection_point">Xóa điểm thu gom</option>
                         <option value="other">Hành động khác</option>
                     </select>
                 </div>
 
-                <!-- Dynamic inputs container -->
                 <div id="create-pa-payload-inputs" class="space-y-3">
                     <!-- Loaded dynamically via JS -->
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Lý do thực hiện / Ghi chú</label>
+                    <label for="create-pa-reason" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Lý do thực hiện</label>
                     <textarea id="create-pa-reason" rows="3" required placeholder="Nhập lý do chi tiết..."
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white resize-none"></textarea>
+                        class="field-input p-3 resize-none"></textarea>
                 </div>
 
-                <div class="pt-2">
-                    <button type="submit" id="btn-submit-pa-request"
-                        class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm tracking-wide shadow-sm transition">
-                        GỬI YÊU CẦU DUYỆT
-                    </button>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeCreatePAModal()" class="btn-secondary h-9 px-4 text-sm">Hủy</button>
+                    <button type="submit" id="btn-submit-pa-request" class="btn-primary h-9 px-4 text-sm">Gửi yêu cầu duyệt</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- PRIVILEGED ACTION DETAIL MODAL -->
-    <div id="pa-detail-modal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 z-[75] hidden flex">
-        <div class="glass-modal rounded-2xl p-6 sm:p-7 w-full max-w-2xl shadow-xl animate-modal overflow-y-auto max-h-[90vh]">
-            <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Chi tiết Yêu cầu đặc quyền</h3>
-                <button onclick="closePADetailModal()"
-                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <div id="pa-detail-modal" class="fixed inset-0 bg-black/45 items-center justify-center p-4 z-[75] hidden flex">
+        <div class="surface-modal rounded-xl p-6 w-full max-w-2xl animate-modal overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center pb-4 mb-5" style="border-bottom: 1px solid var(--border);">
+                <h3 class="text-base font-semibold" style="color: var(--text-primary);">Chi tiết yêu cầu đặc quyền</h3>
+                <button onclick="closePADetailModal()" class="p-1.5 rounded-lg transition-colors duration-150" style="color: var(--text-muted);" aria-label="Đóng">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <div id="pa-detail-content" class="space-y-5">
@@ -690,14 +656,12 @@
     </div>
 
     <!-- COLLECTION POINT DETAIL MODAL -->
-    <div id="cp-detail-modal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 z-[60] hidden flex">
-        <div class="glass-modal rounded-2xl p-6 sm:p-7 w-full max-w-2xl shadow-xl animate-modal overflow-y-auto max-h-[90vh]">
-            <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Chi tiết Điểm thu gom</h3>
-                <button onclick="closeCPDetailModal()"
-                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <div id="cp-detail-modal" class="fixed inset-0 bg-black/45 items-center justify-center p-4 z-[60] hidden flex">
+        <div class="surface-modal rounded-xl p-6 w-full max-w-2xl animate-modal overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center pb-4 mb-5" style="border-bottom: 1px solid var(--border);">
+                <h3 class="text-base font-semibold" style="color: var(--text-primary);">Chi tiết điểm thu gom</h3>
+                <button onclick="closeCPDetailModal()" class="p-1.5 rounded-lg transition-colors duration-150" style="color: var(--text-muted);" aria-label="Đóng">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <div id="cp-detail-content" class="space-y-5">
@@ -707,14 +671,12 @@
     </div>
 
     <!-- GAME QUESTION MODAL -->
-    <div id="question-modal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 z-[65] hidden flex">
-        <div class="glass-modal rounded-2xl p-6 sm:p-7 w-full max-w-lg shadow-xl animate-modal overflow-y-auto max-h-[90vh]">
-            <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
-                <h3 id="question-modal-title" class="text-xl font-bold text-slate-900 dark:text-white font-heading">Thêm câu hỏi vào Game</h3>
-                <button onclick="closeQuestionModal()"
-                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    <div id="question-modal" class="fixed inset-0 bg-black/45 items-center justify-center p-4 z-[65] hidden flex">
+        <div class="surface-modal rounded-xl p-6 w-full max-w-lg animate-modal overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center pb-4 mb-5" style="border-bottom: 1px solid var(--border);">
+                <h3 id="question-modal-title" class="text-base font-semibold" style="color: var(--text-primary);">Thêm câu hỏi vào Quiz</h3>
+                <button onclick="closeQuestionModal()" class="p-1.5 rounded-lg transition-colors duration-150" style="color: var(--text-muted);" aria-label="Đóng">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <form id="question-form" class="space-y-4" onsubmit="event.preventDefault(); window.submitQuestionForm();">
@@ -722,54 +684,48 @@
                 <input type="hidden" id="question-dict-id">
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Tên vật phẩm / Loại rác <span class="text-rose-500">*</span></label>
-                    <input type="text" id="question-name" required placeholder="Ví dụ: Vỏ lon nước ngọt, Hộp xốp, Bã trà..."
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white">
+                    <label for="question-name" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Tên vật phẩm / Loại rác <span style="color: var(--danger);">*</span></label>
+                    <input type="text" id="question-name" required placeholder="Ví dụ: Vỏ lon nước ngọt, hộp xốp, bã trà..."
+                        class="field-input h-9 px-3">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nhóm phân loại đúng <span class="text-rose-500">*</span></label>
-                    <select id="question-group" required
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-slate-100">
-                        <option value="">-- Chọn nhóm phân loại đúng --</option>
-                        <option value="1">1 - Rác tái chế (Recyclable)</option>
-                        <option value="2">2 - Rác hữu cơ (Organic)</option>
-                        <option value="3">3 - Rác nguy hại (Hazardous)</option>
-                        <option value="4">4 - Rác khác / Không tái chế (Trash)</option>
+                    <label for="question-group" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Nhóm phân loại đúng <span style="color: var(--danger);">*</span></label>
+                    <select id="question-group" required class="field-input h-9 px-3">
+                        <option value="">Chọn nhóm phân loại</option>
+                        <option value="1">1: Rác tái chế (Recyclable)</option>
+                        <option value="2">2: Rác hữu cơ (Organic)</option>
+                        <option value="3">3: Rác nguy hại (Hazardous)</option>
+                        <option value="4">4: Rác không tái chế (Trash)</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Link hình ảnh (URL internet) <span class="text-rose-500">*</span></label>
-                    <input type="url" id="question-image-url" required placeholder="https://images.unsplash.com/... hoặc link ảnh bất kỳ"
+                    <label for="question-image-url" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Link hình ảnh (URL) <span style="color: var(--danger);">*</span></label>
+                    <input type="url" id="question-image-url" required placeholder="https://..."
                         oninput="window.updateQuestionImagePreview(this.value)"
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white">
-                    <p class="text-[11px] text-slate-400 mt-1">Dán link ảnh trực tiếp từ internet để tối ưu dung lượng lưu trữ CSDL.</p>
-                    
-                    <!-- Live Image Preview Box -->
-                    <div id="question-preview-box" class="mt-2.5 h-36 bg-slate-100 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden">
-                        <span class="text-slate-400 text-xs font-medium">Xem trước ảnh sẽ hiển thị ở đây</span>
+                        class="field-input h-9 px-3">
+                    <p class="text-[13px] mt-1" style="color: var(--text-muted);">Dán link ảnh trực tiếp để tối ưu dung lượng lưu trữ.</p>
+
+                    <div id="question-preview-box" class="mt-2.5 h-36 rounded-lg flex items-center justify-center overflow-hidden" style="background-color: var(--bg-subtle); border: 1px solid var(--border);">
+                        <span class="text-[13px]" style="color: var(--text-muted);">Xem trước ảnh hiển thị tại đây</span>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Kiến thức bổ sung / Mẹo sống xanh (Fun Fact)</label>
-                    <textarea id="question-funfact" rows="2" placeholder="Ví dụ: Nhôm có thể tái chế vô hạn lần mà không giảm chất lượng..."
-                        class="w-full p-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-sm font-medium text-slate-900 dark:text-white resize-none"></textarea>
+                    <label for="question-funfact" class="block text-[13px] font-medium mb-1.5" style="color: var(--text-primary);">Kiến thức bổ sung (Fun fact)</label>
+                    <textarea id="question-funfact" rows="2" placeholder="Ví dụ: Nhôm có thể tái chế nhiều lần mà không giảm chất lượng..."
+                        class="field-input p-3 resize-none"></textarea>
                 </div>
 
-                <div>
-                    <label class="flex items-center gap-2.5 cursor-pointer">
-                        <input type="checkbox" id="question-is-active" checked class="w-4 h-4 text-emerald-600 rounded border-slate-300 dark:border-slate-700 focus:ring-emerald-500">
-                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Kích hoạt hiển thị ngay trong Game Quiz</span>
-                    </label>
-                </div>
+                <label class="flex items-center gap-2.5 cursor-pointer pt-1">
+                    <input type="checkbox" id="question-is-active" checked class="w-4 h-4 rounded accent-[#145a44]">
+                    <span class="text-[13px] font-medium" style="color: var(--text-primary);">Kích hoạt hiển thị ngay trong Quiz</span>
+                </label>
 
-                <div class="pt-2">
-                    <button type="submit" id="btn-save-question"
-                        class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm tracking-wide shadow-sm transition">
-                        LƯU CÂU HỎI VÀO CSDL
-                    </button>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeQuestionModal()" class="btn-secondary h-9 px-4 text-sm">Hủy</button>
+                    <button type="submit" id="btn-save-question" class="btn-primary h-9 px-4 text-sm">Lưu câu hỏi</button>
                 </div>
             </form>
         </div>

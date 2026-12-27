@@ -4,7 +4,7 @@
 
 ### *Hệ thống Quản trị & Điều hành Nội bộ Thế hệ mới cho EcoSort by Bao*
 
-[![Version](https://img.shields.io/badge/version-0.1.3-00ff88?style=for-the-badge&logo=vite&logoColor=white&labelColor=0c1419)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.4-00ff88?style=for-the-badge&logo=vite&logoColor=white&labelColor=0c1419)](./CHANGELOG.md)
 [![Vite](https://img.shields.io/badge/Vite-v8.2.2-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=0c1419)](https://vitejs.dev/)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-v3.4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=0c1419)](https://tailwindcss.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-v2.101.1-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white&labelColor=0c1419)](https://supabase.com)
@@ -178,6 +178,6 @@ Xem nhật ký lịch sử cập nhật chi tiết theo từng phiên bản tạ
 <div align="center">
 
 Được thiết kế & phát triển với ❤️ bởi **Bao**  
-*EcoSort by Bao Admin v0.1.3 · GPL v3 License*
+*EcoSort by Bao Admin v0.1.4 · GPL v3 License*
 
 </div>
