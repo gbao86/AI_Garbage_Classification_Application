@@ -335,6 +335,7 @@ window.switchTab = (tab) => {
     // Close mobile drawer when tab selected
     window.toggleMobileSidebar(false);
 
+    if (tab === 'analytics') window.fetchSystemAnalytics();
     if (tab === 'submissions') window.fetchSubmissions();
     if (tab === 'users') window.fetchUsers(1);
     if (tab === 'privileged_actions') window.fetchPrivilegedActions(1);
@@ -402,11 +403,11 @@ window.fetchUsers = async (page = 1) => {
             tr.style.borderBottom = '1px solid var(--border)';
 
             const roleLabel = u.role === 'super_admin' ? 'Super Admin' : u.role === 'admin' ? 'Admin' : 'User';
-            const roleStyle = u.role === 'super_admin'
-                ? 'color: var(--accent-text); font-weight: 600;'
+            const roleTagClass = u.role === 'super_admin'
+                ? 'role-tag role-tag-super'
                 : u.role === 'admin'
-                    ? 'color: var(--text-primary); font-weight: 500;'
-                    : 'color: var(--text-secondary);';
+                    ? 'role-tag role-tag-admin'
+                    : 'role-tag role-tag-user';
 
             const statusHtml = u.is_locked
                 ? '<span class="status-dot status-dot-danger">Bị khóa</span>'
@@ -426,7 +427,7 @@ window.fetchUsers = async (page = 1) => {
                         </div>
                     </div>
                 </td>
-                <td class="py-3.5 px-4 text-[13px]" style="${roleStyle}">${roleLabel}</td>
+                <td class="py-3.5 px-4"><span class="${roleTagClass}">${roleLabel}</span></td>
                 <td class="py-3.5 px-4">${statusHtml}</td>
                 <td class="py-3.5 px-4 text-[13px] tabular-nums" style="color: var(--text-secondary);">${u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString('vi-VN') : 'Chưa có dữ liệu'}</td>
                 <td class="py-3.5 px-4 text-right">
@@ -1653,6 +1654,332 @@ window.deleteGameQuestion = async (id, dictId) => {
 };
 
 // -------------------------------------------------------------
+// TAB 0: SYSTEM ANALYTICS
+// -------------------------------------------------------------
+function buildDailySeries(items, days = 14) {
+    const counts = {};
+    const labels = [];
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    for (let i = days - 1; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        counts[key] = 0;
+        labels.push({
+            key,
+            short: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`
+        });
+    }
+
+    (items || []).forEach(item => {
+        if (!item.created_at) return;
+        const key = new Date(item.created_at).toISOString().slice(0, 10);
+        if (key in counts) counts[key] += 1;
+    });
+
+    return labels.map(l => ({ ...l, count: counts[l.key] }));
+}
+
+function renderMiniBarChart(series) {
+    const maxVal = Math.max(1, ...series.map(s => s.count));
+    const width = 560;
+    const height = 148;
+    const padBottom = 24;
+    const padTop = 12;
+    const chartH = height - padBottom - padTop;
+    const step = width / series.length;
+    const barW = Math.max(12, Math.floor(step * 0.56));
+
+    const bars = series.map((pt, idx) => {
+        const h = pt.count > 0 ? Math.max(4, Math.round((pt.count / maxVal) * chartH)) : 2;
+        const x = Math.round(idx * step + (step - barW) / 2);
+        const y = padTop + (chartH - h);
+        const fill = pt.count > 0 ? 'var(--accent)' : 'var(--border)';
+        const showLabel = idx === 0 || idx === 4 || idx === 9 || idx === series.length - 1;
+        return `
+            <g>
+                <title>${pt.short}: ${pt.count} báo cáo</title>
+                <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${fill}" opacity="${pt.count > 0 ? '0.9' : '0.7'}"></rect>
+                ${showLabel ? `<text x="${x + barW / 2}" y="${height - 6}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${pt.short}</text>` : ''}
+            </g>
+        `;
+    }).join('');
+
+    return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto block" role="img" aria-label="Biểu đồ báo cáo rác 14 ngày gần nhất">
+            <line x1="0" y1="${padTop + chartH}" x2="${width}" y2="${padTop + chartH}" stroke="var(--border)" stroke-width="1"></line>
+            ${bars}
+        </svg>
+    `;
+}
+
+function formatPct(part, total) {
+    if (!total) return '0%';
+    return `${Math.round((part / total) * 100)}%`;
+}
+
+window.fetchSystemAnalytics = async () => {
+    const container = document.getElementById('analytics-content');
+    const loader = document.getElementById('loader-analytics');
+    const updatedEl = document.getElementById('analytics-updated-at');
+    if (!container) return;
+
+    container.classList.add('hidden');
+    if (loader) loader.classList.remove('hidden');
+
+    try {
+        const data = await api.apiFetchSystemAnalytics();
+        if (loader) loader.classList.add('hidden');
+        container.classList.remove('hidden');
+
+        // 1. Users metrics
+        const totalUsers = data.profiles.length;
+        const lockedUsers = data.profiles.filter(p => p.is_locked).length;
+        const activeUsers = totalUsers - lockedUsers;
+        const superAdminCount = data.profiles.filter(p => p.role === 'super_admin').length;
+        const adminCount = data.profiles.filter(p => p.role === 'admin').length;
+        const regularUserCount = totalUsers - superAdminCount - adminCount;
+
+        // 2. Submissions metrics
+        const totalSubs = data.submissions.length;
+        const pendingSubs = data.submissions.filter(s => s.status === 'pending_review').length;
+        const approvedSubs = data.submissions.filter(s => s.status === 'approved').length;
+        const rejectedSubs = data.submissions.filter(s => s.status === 'rejected').length;
+        const reviewedSubs = approvedSubs + rejectedSubs;
+        const confItems = data.submissions.filter(s => typeof s.tflite_confidence === 'number');
+        const avgConfidence = confItems.length > 0
+            ? `${((confItems.reduce((acc, s) => acc + s.tflite_confidence, 0) / confItems.length) * 100).toFixed(1)}%`
+            : 'Chưa có';
+        const dailySeries = buildDailySeries(data.submissions, 14);
+        const last14Total = dailySeries.reduce((acc, d) => acc + d.count, 0);
+
+        // 3. Collection points metrics
+        const totalCP = data.collectionPoints.length;
+        const verifiedCP = data.collectionPoints.filter(c => c.is_verified).length;
+        const pendingCP = totalCP - verifiedCP;
+
+        // 4. Dictionary & Quiz questions metrics
+        const totalDict = data.dictionary.length;
+        const totalQ = data.gameQuestions.length;
+        const activeQ = data.gameQuestions.filter(q => q.is_active).length;
+        const inactiveQ = totalQ - activeQ;
+
+        // 5. Privileged actions metrics
+        const totalPA = data.privilegedActions.length;
+        const pendingPA = data.privilegedActions.filter(a => a.state === 'draft' || a.state === 'awaiting_second_approval').length;
+        const readyPA = data.privilegedActions.filter(a => a.state === 'approved').length;
+        const executedPA = data.privilegedActions.filter(a => a.state === 'executed').length;
+
+        // 6. Operational settings
+        const maint = data.settings.find(s => s.key === 'maintenance')?.value || {};
+        const gemini = data.settings.find(s => s.key === 'gemini')?.value || {};
+        const geminiModel = gemini.model || 'gemini-4-hydrogen';
+
+        // 7. Waste group distribution across dictionary
+        const groupCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        data.dictionary.forEach(d => {
+            const g = parseInt(d.waste_group_id);
+            if (g >= 1 && g <= 4) groupCounts[g] += 1;
+        });
+
+        const groupRows = [1, 2, 3, 4].map(id => {
+            const cfg = WASTE_GROUP_CONFIG[id];
+            const count = groupCounts[id];
+            const pct = totalDict > 0 ? Math.round((count / totalDict) * 100) : 0;
+            return `
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[13px]">
+                        <span class="status-dot ${cfg.dotClass}">${cfg.name}</span>
+                        <span class="tabular-nums font-medium" style="color: var(--text-primary);">${count} <span style="color: var(--text-muted); font-weight: 400;">(${pct}%)</span></span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
+                        <div class="h-full rounded-full" style="width: ${pct}%; background-color: var(--accent);"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // Module summary table rows
+        const moduleRows = [
+            {
+                name: 'Người dùng',
+                total: totalUsers,
+                done: activeUsers,
+                pending: lockedUsers,
+                note: `${superAdminCount} Super Admin, ${adminCount} Admin, ${regularUserCount} User`,
+                rate: formatPct(activeUsers, totalUsers)
+            },
+            {
+                name: 'Báo cáo phân loại rác',
+                total: totalSubs,
+                done: approvedSubs,
+                pending: pendingSubs,
+                note: `${rejectedSubs} từ chối · Độ tin cậy TB ${avgConfidence}`,
+                rate: formatPct(reviewedSubs, totalSubs)
+            },
+            {
+                name: 'Điểm thu gom cộng đồng',
+                total: totalCP,
+                done: verifiedCP,
+                pending: pendingCP,
+                note: `${verifiedCP} hiển thị trên bản đồ`,
+                rate: formatPct(verifiedCP, totalCP)
+            },
+            {
+                name: 'Bộ câu hỏi Quiz',
+                total: totalQ,
+                done: activeQ,
+                pending: inactiveQ,
+                note: `${totalDict} mục trong từ điển rác`,
+                rate: formatPct(activeQ, totalQ)
+            },
+            {
+                name: 'Phê duyệt đặc quyền',
+                total: totalPA,
+                done: executedPA,
+                pending: pendingPA + readyPA,
+                note: `${readyPA} chờ thực thi`,
+                rate: formatPct(executedPA, totalPA)
+            }
+        ];
+
+        const tableHtml = moduleRows.map((row, i) => `
+            <tr style="${i < moduleRows.length - 1 ? 'border-bottom: 1px solid var(--border);' : ''}">
+                <td class="py-3 px-4">
+                    <p class="text-sm font-medium" style="color: var(--text-primary);">${row.name}</p>
+                    <p class="text-[13px] mt-0.5" style="color: var(--text-muted);">${row.note}</p>
+                </td>
+                <td class="py-3 px-4 text-right text-sm font-medium tabular-nums" style="color: var(--text-primary);">${row.total}</td>
+                <td class="py-3 px-4 text-right text-sm tabular-nums" style="color: var(--accent-text);">${row.done}</td>
+                <td class="py-3 px-4 text-right text-sm tabular-nums" style="color: ${row.pending > 0 ? 'var(--warning-text)' : 'var(--text-muted)'};">${row.pending}</td>
+                <td class="py-3 px-4 text-right text-[13px] font-medium tabular-nums" style="color: var(--text-secondary);">${row.rate}</td>
+            </tr>
+        `).join('');
+
+        container.innerHTML = `
+            <!-- Key Metrics Strip -->
+            <div class="surface-card rounded-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x" style="border-color: var(--border);">
+                <div class="p-5" style="border-color: var(--border);">
+                    <p class="text-[13px]" style="color: var(--text-muted);">Tổng người dùng</p>
+                    <p class="text-2xl font-semibold tabular-nums mt-1.5" style="color: var(--text-primary);">${totalUsers}</p>
+                    <p class="text-[13px] tabular-nums mt-1" style="color: var(--text-secondary);">${activeUsers} hoạt động · ${lockedUsers} bị khóa</p>
+                </div>
+                <div class="p-5" style="border-color: var(--border);">
+                    <p class="text-[13px]" style="color: var(--text-muted);">Báo cáo phân loại</p>
+                    <p class="text-2xl font-semibold tabular-nums mt-1.5" style="color: var(--text-primary);">${totalSubs}</p>
+                    <p class="text-[13px] tabular-nums mt-1" style="color: var(--text-secondary);">${pendingSubs} chờ duyệt · ${approvedSubs} đã duyệt</p>
+                </div>
+                <div class="p-5" style="border-color: var(--border);">
+                    <p class="text-[13px]" style="color: var(--text-muted);">Điểm thu gom</p>
+                    <p class="text-2xl font-semibold tabular-nums mt-1.5" style="color: var(--text-primary);">${totalCP}</p>
+                    <p class="text-[13px] tabular-nums mt-1" style="color: var(--text-secondary);">${verifiedCP} đã duyệt · ${pendingCP} chờ duyệt</p>
+                </div>
+                <div class="p-5" style="border-color: var(--border);">
+                    <p class="text-[13px]" style="color: var(--text-muted);">Câu hỏi Quiz</p>
+                    <p class="text-2xl font-semibold tabular-nums mt-1.5" style="color: var(--text-primary);">${totalQ}</p>
+                    <p class="text-[13px] tabular-nums mt-1" style="color: var(--text-secondary);">${activeQ} đang bật · ${totalDict} mục từ điển</p>
+                </div>
+            </div>
+
+            <!-- Trend Chart & Operational Queue -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <h3 class="text-[15px] font-semibold" style="color: var(--text-primary);">Báo cáo phân loại 14 ngày gần nhất</h3>
+                            <p class="text-[13px] mt-0.5 tabular-nums" style="color: var(--text-secondary);">Tổng ${last14Total} lượt gửi trong 2 tuần · Độ tin cậy TFLite trung bình ${avgConfidence}</p>
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        ${renderMiniBarChart(dailySeries)}
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 surface-card rounded-xl p-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-[15px] font-semibold" style="color: var(--text-primary);">Hàng đợi & trạng thái vận hành</h3>
+                        <p class="text-[13px] mt-0.5" style="color: var(--text-secondary);">Các mục cần kiểm duyệt và cấu hình đang hoạt động.</p>
+
+                        <div class="mt-4 divide-y" style="border-color: var(--border);">
+                            <button onclick="switchTab('submissions')" class="w-full py-2.5 flex items-center justify-between text-left transition-colors duration-150" style="border-color: var(--border);">
+                                <span class="text-sm" style="color: var(--text-primary);">Báo cáo rác chờ duyệt</span>
+                                <span class="text-sm font-semibold tabular-nums" style="color: ${pendingSubs > 0 ? 'var(--warning-text)' : 'var(--text-muted)'};">${pendingSubs} →</span>
+                            </button>
+                            <button onclick="switchTab('collection_points')" class="w-full py-2.5 flex items-center justify-between text-left transition-colors duration-150" style="border-color: var(--border);">
+                                <span class="text-sm" style="color: var(--text-primary);">Điểm thu gom chờ duyệt</span>
+                                <span class="text-sm font-semibold tabular-nums" style="color: ${pendingCP > 0 ? 'var(--warning-text)' : 'var(--text-muted)'};">${pendingCP} →</span>
+                            </button>
+                            <button onclick="switchTab('privileged_actions')" class="w-full py-2.5 flex items-center justify-between text-left transition-colors duration-150" style="border-color: var(--border);">
+                                <span class="text-sm" style="color: var(--text-primary);">Yêu cầu đặc quyền chờ xử lý</span>
+                                <span class="text-sm font-semibold tabular-nums" style="color: ${(pendingPA + readyPA) > 0 ? 'var(--warning-text)' : 'var(--text-muted)'};">${pendingPA + readyPA} →</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3.5 space-y-2" style="border-top: 1px solid var(--border);">
+                        <div class="flex items-center justify-between text-[13px]">
+                            <span style="color: var(--text-muted);">Chế độ bảo trì</span>
+                            <span class="status-dot ${maint.enabled ? 'status-dot-warning' : 'status-dot-success'}">${maint.enabled ? 'Đang bật' : 'Bình thường'}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-[13px]">
+                            <span style="color: var(--text-muted);">Kill Switch API</span>
+                            <span class="status-dot ${maint.kill_switch ? 'status-dot-danger' : 'status-dot-success'}">${maint.kill_switch ? 'Đang kích hoạt' : 'Tắt'}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-[13px]">
+                            <span style="color: var(--text-muted);">Model Gemini</span>
+                            <span class="font-medium tabular-nums" style="color: var(--text-primary);">${escapeHTML(geminiModel)}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Breakdown Table & Waste Group Distribution -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-4 surface-card rounded-xl p-5">
+                    <h3 class="text-[15px] font-semibold" style="color: var(--text-primary);">Phân bổ từ điển theo nhóm rác</h3>
+                    <p class="text-[13px] mt-0.5 tabular-nums" style="color: var(--text-secondary);">Tổng ${totalDict} vật phẩm đã chuẩn hóa.</p>
+                    <div class="mt-5 space-y-4">
+                        ${groupRows}
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 surface-card rounded-xl overflow-hidden">
+                    <div class="px-5 py-4" style="border-bottom: 1px solid var(--border);">
+                        <h3 class="text-[15px] font-semibold" style="color: var(--text-primary);">Bảng phân tích chi tiết theo phân hệ</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[540px]">
+                            <thead>
+                                <tr class="text-[13px] font-medium" style="background-color: var(--bg-subtle); color: var(--text-secondary); border-bottom: 1px solid var(--border);">
+                                    <th class="py-2.5 px-4 font-medium">Phân hệ</th>
+                                    <th class="py-2.5 px-4 font-medium text-right">Tổng</th>
+                                    <th class="py-2.5 px-4 font-medium text-right">Hoạt động / Duyệt</th>
+                                    <th class="py-2.5 px-4 font-medium text-right">Chờ / Tạm ẩn</th>
+                                    <th class="py-2.5 px-4 font-medium text-right">Tỉ lệ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${tableHtml}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        if (updatedEl) {
+            updatedEl.innerText = `Cập nhật lúc ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+        }
+    } catch (e) {
+        if (loader) loader.classList.add('hidden');
+        container.classList.remove('hidden');
+        container.innerHTML = `<div class="p-4 rounded-xl text-sm font-medium" style="background-color: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger);">Lỗi tải dữ liệu phân tích: ${escapeHTML(e.message)}</div>`;
+    }
+};
+
+// -------------------------------------------------------------
 // INITIALIZATION IIFE
 // -------------------------------------------------------------
 (async function init() {
@@ -1664,10 +1991,24 @@ window.deleteGameQuestion = async (id, dictId) => {
         const emailEl = document.getElementById('admin-email');
         if (emailEl) emailEl.innerText = user.email;
         currentUserRole = user.role || 'admin';
+
+        // Update dynamic role labels in sidebar header & account panel
+        const roleDisplay = currentUserRole === 'super_admin' ? 'Super Admin' : 'Admin';
+        const sidebarRoleEl = document.getElementById('sidebar-role-label');
+        if (sidebarRoleEl) sidebarRoleEl.innerText = roleDisplay;
+
+        const roleBadgeEl = document.getElementById('admin-role-badge');
+        if (roleBadgeEl) {
+            roleBadgeEl.innerText = roleDisplay;
+            roleBadgeEl.className = currentUserRole === 'super_admin'
+                ? 'role-tag role-tag-super'
+                : 'role-tag role-tag-admin';
+        }
+
         document.getElementById('auth-loader').classList.add('hidden');
 
         window.fetchWasteGroups();
-        window.fetchSubmissions();
+        window.fetchSystemAnalytics();
     } catch (e) {
         alert('Phiên đăng nhập hết hạn hoặc lỗi: ' + e.message);
         window.location.replace('index.html');

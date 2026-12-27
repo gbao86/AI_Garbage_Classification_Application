@@ -6,6 +6,17 @@ Tất cả các thay đổi đáng chú ý của module **Web Admin** sẽ đư�
 
 ## [0.1.4] - 2026-12-27
 
+### 📊 Bảng Phân tích Chi tiết Hệ thống & Nhãn Vai trò (System Analytics & Role Labels)
+- **Tab Phân tích hệ thống (`tab-analytics`)**: Đặt làm màn hình mặc định khi mở bảng điều khiển, tổng hợp dữ liệu thời gian thực từ Supabase (`apiFetchSystemAnalytics`):
+  - **Thanh chỉ số tổng quan**: Tổng người dùng (hoạt động / bị khóa), báo cáo phân loại (chờ duyệt / đã duyệt), điểm thu gom và ngân hàng câu hỏi Quiz / từ điển rác.
+  - **Biểu đồ xu hướng 14 ngày**: Biểu đồ cột SVG theo ngày cho lượt gửi báo cáo phân loại kèm độ tin cậy TFLite trung bình.
+  - **Hàng đợi & Trạng thái vận hành**: Điều hướng nhanh 1 chạm tới các mục chờ duyệt (báo cáo rác, điểm thu gom, yêu cầu đặc quyền) cùng trạng thái Bảo trì, Kill Switch và Model Gemini đang chạy.
+  - **Phân bổ nhóm rác & Bảng phân tích chi tiết theo phân hệ**: Thống kê tỉ lệ 4 nhóm rác trong `waste_dictionary` và bảng chi tiết tổng hợp 5 phân hệ quản trị chính.
+- **Nhãn vai trò trực quan (`Admin` / `Super Admin`)**:
+  - Tự động hiển thị nhãn **Admin** hoặc **Super Admin** theo đúng vai trò tài khoản đang đăng nhập ở cả tiêu đề Sidebar và khu vực tài khoản chân Sidebar.
+  - Chuẩn hóa nhãn vai trò trong bảng quản lý người dùng giúp phân biệt tức thì giữa `Super Admin`, `Admin` và `User`.
+- **Đồng bộ tên thương hiệu**: Cập nhật toàn bộ tiêu đề trang, header và footer hiển thị chính xác **EcoSort by Bao**.
+
 ### 🎨 Thiết kế lại Giao diện Quản trị (Minimalist Redesign)
 - **Hệ thống màu sắc & Design Tokens mới (`src/tailwind.css`, `tailwind.config.cjs`)**:
   - Chuyển sang bảng màu trung tính khoáng (mineral stone `#f5f6f3` ở chế độ sáng và charcoal-forest `#0f1210` ở chế độ tối) kết hợp màu nhấn xanh lá rừng trầm (`#145a44` / `#2ea37c`) đạt chuẩn tương phản WCAG AA.

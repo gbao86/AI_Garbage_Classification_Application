@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🌿 EcoSort Web Admin Portal
+# 🌿 EcoSort by Bao — Web Admin Portal
 
-### *Hệ thống Quản trị & Điều hành Nội bộ Thế hệ mới cho EcoSort by Bao*
+### *Cổng Quản trị & Điều hành Nội bộ cho EcoSort by Bao*
 
 [![Version](https://img.shields.io/badge/version-0.1.4-00ff88?style=for-the-badge&logo=vite&logoColor=white&labelColor=0c1419)](./CHANGELOG.md)
 [![Vite](https://img.shields.io/badge/Vite-v8.2.2-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=0c1419)](https://vitejs.dev/)
@@ -28,7 +28,6 @@
 - [🔐 Phân quyền RBAC](#-phân-quyền-rbac)
 - [🚀 Tính năng nổi bật](#-tính-năng-nổi-bật)
 - [🛡️ Bảo mật & An toàn Hệ thống](#️-bảo-mật--an-toàn-hệ-thống-zero-vulnerabilities)
-- [☁️ Deploy lên Cloudflare Pages](#️-deploy-lên-cloudflare-pages)
 - [📜 Changelog](#-changelog)
 
 ---
@@ -38,6 +37,7 @@
 **EcoSort Web Admin** là bảng điều khiển Single-Page Application (SPA) chuyên dụng nội bộ cho **Admin** và **Super Admin** thuộc ứng dụng phân loại rác **EcoSort by Bao**.
 
 Dự án vận hành trên nền tảng **Vite** kết nối trực tiếp với **Supabase Cloud BaaS** nhằm:
+- 📊 **Phân tích hệ thống:** Tổng hợp số liệu vận hành thời gian thực, biểu đồ báo cáo 14 ngày, hàng đợi kiểm duyệt nhanh, phân bổ 4 nhóm rác và bảng thống kê chi tiết từng phân hệ.
 - 📥 **Duyệt báo cáo rác:** Thẩm định dữ liệu hình ảnh & nhãn AI từ người dùng ứng dụng di động, tự động slug hóa và đẩy dữ liệu chuẩn vào Từ điển rác (`waste_dictionary`).
 - 📍 **Duyệt điểm thu gom cộng đồng:** Thẩm định, xác thực hoặc gỡ bỏ các điểm rác do người dân đóng góp trên bản đồ, giúp dữ liệu hiển thị tức thì trên ứng dụng di động.
 - 🎮 **Quản lý Bộ câu hỏi Game Quiz:** Biên soạn và cập nhật ngân hàng câu hỏi phân loại rác cho trò chơi trực tiếp qua Modal, hỗ trợ link ảnh internet và xem trước hình ảnh thời gian thực mà không cần viết lệnh SQL.
@@ -104,34 +104,40 @@ Hệ thống bảo mật **Role-Based Access Control (RBAC)** 3 tầng vững ch
 
 ## 🚀 Tính năng nổi bật
 
-### 🗂️ 1. Quản lý & Duyệt báo cáo rác (Waste Submissions)
+### 📊 1. Phân tích hệ thống (System Analytics)
+- Mở trực tiếp vào bảng tổng hợp dữ liệu vận hành thời gian thực với 4 chỉ số cốt lõi: Người dùng, Báo cáo phân loại, Điểm thu gom và Ngân hàng Quiz.
+- **Biểu đồ xu hướng 14 ngày:** Theo dõi lưu lượng báo cáo rác hàng ngày và độ tin cậy trung bình của mô hình TFLite.
+- **Hàng đợi xử lý & Trạng thái vận hành:** Truy cập nhanh các mục đang chờ duyệt, đồng thời quan sát trạng thái Chế độ bảo trì, Kill Switch và Model Gemini hiện hành.
+- **Phân bổ nhóm rác & Bảng chi tiết phân hệ:** Tỉ lệ 4 nhóm rác trong từ điển và bảng đối chiếu tổng số / đã duyệt / chờ xử lý trên toàn hệ thống.
+
+### 🗂️ 2. Quản lý & Duyệt báo cáo rác (Waste Submissions)
 - Hiển thị báo cáo phân loại rác từ người dùng di động theo trạng thái: **Chờ duyệt**, **Đã duyệt**, **Từ chối**.
 - Xem chi tiết ảnh chụp thực tế, nhãn TFLite Local, nhãn Gemini Cloud AI & độ tin cậy.
 - **Form Duyệt chuyên nghiệp:** Tự động tạo `slug` tiếng Việt không dấu, nạp danh mục nhóm rác từ CSDL và lưu trực tiếp vào Từ điển rác (`waste_dictionary`).
 
-### 👥 2. Điều hành người dùng (User Management)
-- Bảng dữ liệu phân trang thông minh (25 bản ghi/trang), hỗ trợ tìm kiếm tên/email & lọc theo Vai trò / Trạng thái.
+### 👥 3. Điều hành người dùng (User Management)
+- Bảng dữ liệu phân trang thông minh (25 bản ghi/trang), hỗ trợ tìm kiếm tên/email, lọc theo Vai trò / Trạng thái và hiển thị rõ nhãn vai trò **Super Admin**, **Admin**, **User** (đồng bộ với nhãn tài khoản đang đăng nhập trên Sidebar).
 - **Ban / Unban tài khoản:** Khóa vĩnh viễn (100 năm) kèm lý do bắt buộc. Backend tự động hủy toàn bộ session active (`auth.sessions`) lập tức đá người dùng ra khỏi app.
 - **Gửi Mail Reset Mật khẩu:** Kích hoạt luồng đặt lại mật khẩu an toàn qua Email Supabase Auth.
 - **Đề xuất Đổi quyền 2 bước:** Tự động tạo Yêu cầu đặc quyền khi nâng/hạ quyền Admin.
 
-### 🛡️ 3. Phê duyệt 2 bước (Privileged Actions - Double Approval)
+### 🛡️ 4. Phê duyệt 2 bước (Privileged Actions - Double Approval)
 - Ngăn chặn nguy cơ lạm quyền từ 1 Admin đơn lẻ.
 - Các tác vụ nguy hiểm (Đổi Role Admin, Xóa dữ liệu lớn, Bật/Tắt Kill Switch) bắt buộc phải tạo **Yêu cầu phê duyệt**.
 - Cần **ít nhất 2 chữ ký xác nhận** từ 2 Admin/Super Admin khác nhau để chuyển trạng thái sang `approved` trước khi được nhấn nút **Thực thi (Execute)**.
 
-### ⚙️ 4. Cấu hình hệ thống (System Settings)
+### ⚙️ 5. Cấu hình hệ thống (System Settings)
 - Bật/Tắt chế độ Bảo trì toàn ứng dụng (`maintenance_mode`).
 - Bật/Tắt công tắc Ngắt khẩn cấp (`kill_switch`) vô hiệu hóa tính năng ghi API khi có sự cố.
 - Cấu hình hệ số điểm thưởng Gamification & Mô hình AI Gemini toàn hệ thống (mặc định `gemini-4-hydrogen`, tự động làm sạch ký tự/ngoặc thừa trước khi lưu và đồng bộ trực tiếp sang ứng dụng Flutter).
 
-### 📍 5. Quản lý & Thẩm định Điểm thu gom Cộng đồng (Community Collection Points)
+### 📍 6. Quản lý & Thẩm định Điểm thu gom Cộng đồng (Community Collection Points)
 - Tiếp nhận danh sách các điểm bỏ rác do người dùng đóng góp từ bản đồ di động (`is_verified = false`).
 - Thẩm định trực quan qua ảnh chụp thực tế, tên, địa chỉ, loại rác thu gom, ngày gửi và ghi chú của người dân.
 - Hỗ trợ thao tác **Duyệt nhanh** và **Từ chối nhanh** ngay trên từng Card hoặc thẩm định chi tiết qua Modal.
 - Điểm sau khi được duyệt (`is_verified = true`) sẽ tự động xuất hiện công khai trên bản đồ EcoSort Flutter của tất cả người dùng.
 
-### 🎮 6. Quản lý Ngân hàng Câu hỏi Game Quiz (Game Questions Management)
+### 🎮 7. Quản lý Ngân hàng Câu hỏi Game Quiz (Game Questions Management)
 - Biên soạn và thêm câu hỏi phân loại rác mới vào Game Quiz trên ứng dụng di động trực tiếp qua Modal trên Web Admin (thay thế thao tác thêm thủ công qua SQL trên Supabase).
 - Nhập thông tin chi tiết: tên vật phẩm, nhóm phân loại đúng, link ảnh internet (tối ưu dung lượng lưu trữ CSDL) với khung xem trước hình ảnh thời gian thực, kiến thức bổ sung / mẹo sống xanh (Fun Fact) và trạng thái kích hoạt.
 - Thao tác nhanh 1 chạm: Bật/Tắt hoạt động câu hỏi ngay trên thẻ Card, chỉnh sửa dữ liệu và xóa câu hỏi an toàn.
@@ -149,23 +155,7 @@ Dự án Web Admin cam kết đạt chuẩn an toàn bảo mật cao nhất, đ�
 | **PostCSS** | `v8.5.26` | `GHSA-6g55-p6wh-862q` (Arbitrary File Read) & `GHSA-79ch-rjh7-4835` (Path Traversal) |
 | **esbuild** | `v0.28.2` | Windows `servedir` Path Traversal Arbitrary File Read |
 
-> 🔒 **Chính sách Overrides:** File `package.json` cài đặt chính sách `"overrides"` cố định phiên bản an toàn cho `esbuild`, `postcss`, `vite`, chống hoàn toàn nguy cơ bị downgrade bởi các thư viện trung gian.
-
----
-
-## ☁️ Deploy lên Cloudflare Pages
-
-Dự án được cấu hình tự động tích hợp CI/CD với **Cloudflare Pages**:
-
-1. **Đồng bộ cấu hình:** Đảm bảo file `web_admin/js/config.js` đã được cập nhật thông tin Supabase mới nhất.
-2. **Cấu hình dự án trên Cloudflare Pages Dashboard:**
-   - **Root Directory:** `web_admin`
-   - **Framework Preset:** `Vite`
-   - **Build Command:** `npm run build`
-   - **Build Output Directory:** `dist`
-3. **Cấu hình Supabase Auth Redirect URLs:**
-   - Thêm URL Cloudflare Pages vào Supabase Dashboard:  
-     `https://ecosort-by-bao-admin.pages.dev/**`
+> 🔒 **Chính sách Overrides:** File `package.json` cài đặt chính sách `"overrides"` cố định phiên bản an toàn cho `esbuild`, `postcss`, `vite` và `browserslist`, chống hoàn toàn nguy cơ bị downgrade bởi các thư viện trung gian.
 
 ---
 

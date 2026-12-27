@@ -457,3 +457,41 @@ export async function apiDeleteGameQuestion(questionId, dictId) {
     }
 }
 
+// -------------------------------------------------------------
+// SYSTEM ANALYTICS API
+// -------------------------------------------------------------
+
+/**
+ * Fetch aggregated system analytics data across core tables in parallel.
+ */
+export async function apiFetchSystemAnalytics() {
+    const [
+        profilesRes,
+        submissionsRes,
+        dictionaryRes,
+        collectionPointsRes,
+        gameQuestionsRes,
+        privilegedActionsRes,
+        settingsRes
+    ] = await Promise.all([
+        db.from('profiles').select('id, role, is_locked, created_at'),
+        db.from('waste_submissions').select('id, status, tflite_confidence, created_at'),
+        db.from('waste_dictionary').select('id, waste_group_id, is_active'),
+        db.from('collection_points').select('id, point_type, is_verified, created_at'),
+        db.from('game_questions').select('id, is_active, payload, waste_dictionary(waste_group_id)'),
+        db.from('privileged_action_requests').select('id, state, created_at'),
+        db.from('system_settings').select('key, value')
+    ]);
+
+    return {
+        profiles: profilesRes.error ? [] : (profilesRes.data || []),
+        submissions: submissionsRes.error ? [] : (submissionsRes.data || []),
+        dictionary: dictionaryRes.error ? [] : (dictionaryRes.data || []),
+        collectionPoints: collectionPointsRes.error ? [] : (collectionPointsRes.data || []),
+        gameQuestions: gameQuestionsRes.error ? [] : (gameQuestionsRes.data || []),
+        privilegedActions: privilegedActionsRes.error ? [] : (privilegedActionsRes.data || []),
+        settings: settingsRes.error ? [] : (settingsRes.data || [])
+    };
+}
+
+

@@ -21,9 +21,9 @@
             display: none !important;
         }
     </style>
-  <script type="module" crossorigin src="/assets/dashboard-BiHy4qby.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/auth-_gnDj6x-.js">
-  <link rel="stylesheet" crossorigin href="/assets/auth-737slTTf.css">
+  <script type="module" crossorigin src="/assets/dashboard-CPhG5eth.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/auth-DEciinSb.js">
+  <link rel="stylesheet" crossorigin href="/assets/auth-BsCHbXpu.css">
 </head>
 
 <body class="min-h-screen relative overflow-x-hidden">
@@ -77,7 +77,7 @@
                     </svg>
                     <div class="min-w-0">
                         <p class="text-sm font-semibold tracking-tight leading-tight truncate" style="color: var(--text-primary);">EcoSort by Bao</p>
-                        <p class="text-[12px] leading-tight mt-0.5" style="color: var(--text-muted);">Admin</p>
+                        <p id="sidebar-role-label" class="text-[12px] leading-tight mt-0.5" style="color: var(--text-muted);">Admin</p>
                     </div>
                 </div>
                 <button onclick="window.toggleMobileSidebar(false)" class="lg:hidden p-1 rounded-md" style="color: var(--text-muted);" aria-label="Đóng menu">
@@ -89,8 +89,16 @@
 
             <!-- Navigation -->
             <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-                <button onclick="switchTab('submissions')" id="btn-submissions"
+                <button onclick="switchTab('analytics')" id="btn-analytics"
                     class="sidebar-item sidebar-active w-full text-left px-3 py-2 text-sm flex items-center gap-2.5">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"></path>
+                    </svg>
+                    <span>Phân tích hệ thống</span>
+                </button>
+
+                <button onclick="switchTab('submissions')" id="btn-submissions"
+                    class="sidebar-item w-full text-left px-3 py-2 text-sm flex items-center gap-2.5">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                     </svg>
@@ -142,8 +150,11 @@
 
             <!-- Account & Utilities -->
             <div class="p-3 space-y-2 shrink-0" style="border-top: 1px solid var(--border);">
-                <div class="px-2 py-1">
-                    <p class="text-[13px]" style="color: var(--text-muted);">Tài khoản</p>
+                <div class="px-2 py-1 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-[13px]" style="color: var(--text-muted);">Tài khoản</p>
+                        <span id="admin-role-badge" class="role-tag role-tag-admin">Admin</span>
+                    </div>
                     <p id="admin-email" class="text-[13px] font-medium truncate" style="color: var(--text-primary);"></p>
                 </div>
 
@@ -163,8 +174,33 @@
         <main class="flex-1 min-w-0 lg:ml-60 px-4 py-6 sm:px-8 sm:py-8">
             <div class="max-w-6xl mx-auto">
 
+                <!-- TAB 0: SYSTEM ANALYTICS -->
+                <section id="tab-analytics" class="tab-content">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6" style="border-bottom: 1px solid var(--border);">
+                        <div>
+                            <h2 class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">Phân tích hệ thống</h2>
+                            <p class="text-sm mt-1" style="color: var(--text-secondary);">Tổng quan dữ liệu vận hành, tiến độ kiểm duyệt và phân bổ danh mục rác thải.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="analytics-updated-at" class="text-[13px] tabular-nums" style="color: var(--text-muted);"></span>
+                            <button onclick="fetchSystemAnalytics()" class="btn-secondary h-9 px-3.5 text-[13px] shrink-0">
+                                Cập nhật
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="loader-analytics" class="text-center py-20 hidden">
+                        <div class="inline-block w-6 h-6 rounded-full border-2 animate-spin mb-2.5" style="border-color: var(--border-strong); border-top-color: var(--accent);"></div>
+                        <p class="text-[13px]" style="color: var(--text-secondary);">Đang tổng hợp dữ liệu hệ thống...</p>
+                    </div>
+
+                    <div id="analytics-content" class="space-y-6">
+                        <!-- Loaded via JS -->
+                    </div>
+                </section>
+
                 <!-- TAB 1: SUBMISSIONS -->
-                <section id="tab-submissions" class="tab-content">
+                <section id="tab-submissions" class="tab-content hidden">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6" style="border-bottom: 1px solid var(--border);">
                         <div>
                             <h2 class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary);">Báo cáo phân loại rác</h2>
